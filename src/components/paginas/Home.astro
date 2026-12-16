@@ -11,7 +11,7 @@ import Beelden from '../Beelden.astro';
 import Boekupdates from '../Boekupdates.astro';
 import Bestelknoppen from '../Bestelknoppen.astro';
 import { auteur, edities, eerderBoekJaar, site } from '../../config/site';
-import { openingsfoto, auteursfoto } from '../../content/fotos';
+import { auteursfoto } from '../../content/fotos';
 import { voorproefje } from '../../content/leesfragment';
 import { datumLocale, link, paden, ui, volledigAdres, type Taal } from '../../i18n/talen';
 import { domeinenGebruiken } from '../../lib/domeinen';
@@ -71,11 +71,10 @@ const schema: Record<string, unknown> = {
   beschrijving={t.paginaBeschrijving(boek.titel, auteur, boek.introductie)}
   schema={schema}
 >
-  <!-- A. De opening -->
+  <!-- A. De opening: de cover is het beeld -->
   <section class="opening" aria-labelledby="titel">
     <div class="container opening__raster">
-      <div class="opening__tekst verschijn">
-        <p class="opening__status">{boek.status}</p>
+      <div class="opening__tekst">
         <h1 id="titel">{boek.titel}</h1>
         <p class="opening__auteur">{auteur}</p>
         <p class="inleiding opening__intro">{boek.introductie}</p>
@@ -86,30 +85,17 @@ const schema: Record<string, unknown> = {
         <Bestelknoppen taal={taal} />
       </div>
 
-      <div class="opening__beeld verschijn verschijn--later">
-        <Picture
-          src={openingsfoto.bron}
-          alt={openingsfoto.alt[taal]}
-          formats={['avif', 'webp']}
-          widths={[480, 720, 960, 1280, 1600]}
-          sizes="(min-width: 60rem) 52vw, 100vw"
-          loading="eager"
-          fetchpriority="high"
-          class="opening__foto"
-          style={`object-position: ${openingsfoto.positie}`}
-        />
-        <div class="opening__cover">
-          <BoekCover taal={taal} klein laden="eager" />
-        </div>
+      <div class="opening__cover">
+        <BoekCover taal={taal} laden="eager" groot />
       </div>
     </div>
   </section>
 
   <!-- B. Herkenning bij de lezer -->
   <section class="herkenning sectie" aria-labelledby="herkenning-kop">
-    <div class="container herkenning__raster">
+    <div class="container herkenning__raster dubbel">
       <h2 id="herkenning-kop">{t.herkenningKop}</h2>
-      <div class="proza lees herkenning__tekst"><Herkenning /></div>
+      <div class="proza herkenning__tekst"><Herkenning /></div>
     </div>
   </section>
 
@@ -120,7 +106,7 @@ const schema: Record<string, unknown> = {
         <BoekCover taal={taal} />
         <p class="boek__status">{boek.status}</p>
       </div>
-      <div>
+      <div class="boek__tekst">
         <span class="bovenkop">{t.boekLabel}</span>
         <h2 id="boek-kop">{t.boekKop}</h2>
         <div class="proza lees"><OverHetBoek /></div>
@@ -149,21 +135,21 @@ const schema: Record<string, unknown> = {
 
   <!-- F. Over de auteur -->
   <section id={a.auteur} class="sectie auteur" aria-labelledby="auteur-kop">
-    <div class="container auteur__raster">
-      <figure class="auteur__foto">
-        <Picture
-          src={auteursfoto.bron}
-          alt={auteursfoto.alt[taal]}
-          formats={['avif', 'webp']}
-          widths={[400, 600, 800, 1000]}
-          sizes="(min-width: 60rem) 34vw, 100vw"
-          style={`object-position: ${auteursfoto.positie}`}
-        />
-      </figure>
-      <div>
-        <span class="bovenkop">{t.auteurLabel}</span>
-        <h2 id="auteur-kop">{auteur}</h2>
-        <div class="proza lees"><Auteur /></div>
+    <div class="container auteur__binnen">
+      <span class="bovenkop">{t.auteurLabel}</span>
+      <h2 id="auteur-kop">{auteur}</h2>
+      <div class="auteur__tekst">
+        <figure class="auteur__foto">
+          <Picture
+            src={auteursfoto.bron}
+            alt={auteursfoto.alt[taal]}
+            formats={['avif', 'webp']}
+            widths={[360, 540, 720, 900]}
+            sizes="(min-width: 60rem) 360px, 100vw"
+            style={`object-position: ${auteursfoto.positie}`}
+          />
+        </figure>
+        <div class="proza"><Auteur /></div>
         <p class="auteur__links">
           {site.websites.map((w) => <a href={w.url}>{w.naam}</a>)}
         </p>
@@ -194,156 +180,187 @@ const schema: Record<string, unknown> = {
   <!-- H. Boekupdates -->
   <Boekupdates taal={taal} />
 
-  <!-- I. De afsluiting -->
-  <section class="afsluiting sectie" aria-labelledby="afsluiting-kop">
-    <div class="container afsluiting__binnen">
+  <!-- I. De afsluiting: de slotzin opent de voet -->
+  <section class="afsluiting" aria-labelledby="afsluiting-kop" slot="afsluiting">
+    <div class="container afsluiting__binnen dubbel">
       <h2 id="afsluiting-kop">{t.slotKop}</h2>
-      <p class="inleiding">{t.slotTekst}</p>
-      <div class="knoppen">
-        <a class="knop" href={fragmentPad}>{t.leesFragment}</a>
-        <a class="knop knop--rand" href={`#${a.updates}`}>{t.blijfOpDeHoogte}</a>
+      <div class="afsluiting__rest">
+        <p class="inleiding">{t.slotTekst}</p>
+        <div class="knoppen">
+          <a class="knop" href={fragmentPad}>{t.leesFragment}</a>
+          <a class="knop knop--rand" href={`#${a.updates}`}>{t.blijfOpDeHoogte}</a>
+        </div>
       </div>
     </div>
   </section>
 </Basis>
 
 <style>
-  /* ---------- A. Opening ---------- */
-  .opening { padding-block: clamp(2rem, 5vw, 4.5rem) clamp(1rem, 3vw, 2rem); }
+  /* ---------- A. Opening (Stage: de tekst op vijf kolommen, de cover op zeven) ---------- */
   .opening__raster {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: clamp(2.5rem, 6vw, 5rem);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-2xl);
     align-items: center;
+    min-height: calc(100svh - 11rem);
+    padding-block: var(--space-xl);
   }
-  .opening__status {
-    display: inline-flex;
-    align-items: center;
-    margin: 0 0 1.75rem;
-    padding: 0.35rem 0.9rem;
-    border: 1px solid var(--lijn);
-    border-radius: 999px;
-    font-size: 0.9375rem;
-    color: var(--inkt-zacht);
+  .opening h1 {
+    font-size: clamp(3rem, 5.2vw + 1rem, 6rem);
+    font-variation-settings: 'opsz' 144;
+    letter-spacing: -0.02em;
+    max-width: 9ch;
+    text-wrap: balance;
+    margin-bottom: var(--space-md);
   }
-  .opening h1 { margin-bottom: 0.75rem; text-wrap: balance; }
   .opening__auteur {
-    font-size: 1.25rem;
+    font-size: var(--text-title);
     font-weight: 600;
-    color: var(--blauw);
-    margin-bottom: 1.75rem;
+    color: var(--color-accent);
+    margin-bottom: var(--space-lg);
   }
-  .opening__intro { max-width: 30rem; margin-bottom: 2.25rem; }
-
-  .opening__beeld { position: relative; padding-bottom: 4.5rem; }
-  .opening__beeld :global(.opening__foto) {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    border-radius: 6px;
-  }
-  .opening__cover {
-    position: absolute;
-    left: -2.5rem;
-    bottom: 0;
-    width: 42%;
-    max-width: 16rem;
+  .opening__intro { max-width: 28rem; margin-bottom: var(--space-xl); }
+  .opening__cover { display: grid; justify-items: start; align-items: center; }
+  .opening__cover :global(.cover-beeld),
+  .opening__cover :global(.titelblok) {
+    width: auto;
+    max-width: 100%;
+    height: min(66svh, 40rem);
+    max-height: none;
   }
 
-  /* ---------- B. Herkenning ---------- */
+  /* ---------- B. Herkenning: de kop als statement ---------- */
   .herkenning__raster {
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: clamp(2rem, 6vw, 5rem);
-    align-items: start;
-    border-top: 1px solid var(--lijn);
-    padding-top: clamp(3rem, 6vw, 4.5rem);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap-columns);
+    padding-top: var(--space-xl);
   }
-  .herkenning__raster h2 { max-width: 26rem; }
+  .herkenning__raster h2 {
+    grid-column: 1 / span 10;
+    max-width: 22ch;
+    font-size: var(--text-display-s);
+    margin-bottom: var(--space-2xl);
+  }
+  .herkenning__tekst {
+    grid-column: 6 / span 7;
+    max-width: var(--tekstbreedte);
+  }
   .herkenning__tekst :global(p:first-child) {
-    font-size: clamp(1.25rem, 2.2vw, 1.45rem);
-    line-height: 1.55;
+    font-size: var(--text-lead);
+    line-height: 1.5;
   }
 
   /* ---------- C. Over het boek ---------- */
-  .boek { padding-top: 0; }
+  .boek { padding-top: var(--space-xl); }
   .boek__raster {
     display: grid;
-    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
-    gap: clamp(2.5rem, 7vw, 6rem);
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: var(--space-3xl);
     align-items: start;
   }
-  .boek__cover { position: sticky; top: 7rem; }
-  .boek__status {
-    margin: 1.5rem 0 0;
-    font-size: 0.9375rem;
-    color: var(--inkt-zacht);
-  }
+  .boek__cover { position: sticky; top: var(--space-xl); }
+  .boek__cover :global(.cover-beeld),
+  .boek__cover :global(.titelblok) { max-width: 20rem; }
+  .boek__status { margin-top: var(--space-md); font-size: var(--text-md); color: var(--color-muted); }
   .boek__wortels {
-    margin-top: 2rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--lijn);
-    color: var(--inkt-zacht);
+    margin-top: var(--space-xl);
+    padding-top: var(--space-lg);
+    border-top: var(--rule-hair) solid var(--color-rule);
+    color: var(--color-muted);
   }
+  /* De boekgegevens als een kleine tabel onder een dubbele lijn */
   .boek__gegevens {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem 2.5rem;
-    margin: 1.5rem 0 0;
+    margin: var(--space-xl) 0 0;
+    max-width: var(--tekstbreedte);
+    border-top: var(--rule-double) double var(--color-ink);
   }
-  .boek__gegevens dt { font-size: 0.875rem; color: var(--inkt-zacht); }
+  .boek__gegevens div {
+    display: grid;
+    grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+    gap: var(--space-md);
+    padding-block: var(--space-sm);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+  }
+  .boek__gegevens dt { font-size: var(--text-md); color: var(--color-muted); }
   .boek__gegevens dd { margin: 0; font-weight: 600; }
 
-  /* ---------- F. Auteur ---------- */
-  .auteur__raster {
-    display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: clamp(2.5rem, 6vw, 5rem);
-    align-items: center;
+  /* ---------- F. Auteur: het portret staat in de tekstkolom ---------- */
+  .auteur__binnen h2 { font-size: var(--text-display-s); margin-bottom: var(--space-2xl); }
+  .auteur__tekst { max-width: 52rem; margin-left: calc(100% / 12 * 2); }
+  .auteur__foto {
+    float: right;
+    width: min(22rem, 42%);
+    margin: 0 0 var(--space-lg) var(--space-xl);
   }
-  .auteur__foto { margin: 0; }
   .auteur__foto :global(img) {
     width: 100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 3 / 4;
     object-fit: cover;
-    border-radius: 6px;
+    border-radius: var(--radius-card);
+    border: var(--rule-hair) solid var(--color-rule);
   }
-  .auteur__links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.5rem; }
-  .auteur__links a { display: inline-block; padding-block: 0.4rem; font-weight: 600; }
+  .auteur__tekst .proza { max-width: none; }
+  .auteur__links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin-top: var(--space-lg); clear: both; }
+  .auteur__links a { display: inline-block; padding-block: var(--space-xs); font-weight: 600; }
 
-  /* ---------- G. Fragment ---------- */
-  .fragment { background: var(--papier-donker); }
-  .fragment__binnen { max-width: 52rem; text-align: center; }
-  .fragment figure { margin: 0 0 2.5rem; }
+  /* ---------- G. Fragment: groot gezet tussen twee lijnen ---------- */
+  .fragment { padding-bottom: var(--space-2xl); }
+  .fragment__binnen { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); }
+  .fragment__binnen > * { grid-column: 1 / -1; }
+  .fragment figure { grid-column: 2 / span 10; margin: 0 0 var(--space-xl); }
+  .fragment__binnen > .knop { grid-column: 2 / span 10; justify-self: start; }
   .fragment blockquote {
     margin: 0;
-    font-family: var(--letter-kop);
-    font-size: clamp(1.4rem, 2.8vw, 2rem);
-    line-height: 1.45;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.9vw + 1rem, 2.5rem);
+    line-height: 1.4;
     font-variation-settings: 'opsz' 48;
   }
-  .fragment blockquote p { margin-bottom: 0.5em; }
-  .fragment__scheiding { color: var(--label); letter-spacing: 0.3em; }
+  .fragment blockquote p { margin-bottom: var(--space-md); }
+  .fragment__scheiding { color: var(--color-accent); letter-spacing: 0.3em; }
   .fragment figcaption {
-    margin-top: 1.5rem;
-    font-size: 1rem;
-    color: var(--inkt-zacht);
+    margin-top: var(--space-lg);
+    padding-top: var(--space-sm);
+    border-top: var(--rule-hair) solid var(--color-rule);
+    font-size: var(--text-md);
+    color: var(--color-muted);
   }
 
-  /* ---------- I. Afsluiting ---------- */
-  .afsluiting__binnen { max-width: 46rem; text-align: center; }
-  .afsluiting .knoppen { justify-content: center; }
+  /* ---------- I. Afsluiting: de slotzin, groot, opent de voet ---------- */
+  .afsluiting { padding-bottom: var(--space-2xl); }
+  .afsluiting__binnen {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap-columns);
+    padding-top: var(--space-xl);
+  }
+  .afsluiting__binnen h2 {
+    grid-column: 1 / span 10;
+    max-width: 20ch;
+    font-size: var(--text-display-s);
+    margin-bottom: var(--space-xl);
+  }
+  .afsluiting__rest { grid-column: 1 / span 7; }
+  .afsluiting__rest .inleiding { margin-bottom: var(--space-lg); }
 
   /* ---------- Kleinere schermen ---------- */
   @media (max-width: 60rem) {
     .opening__raster,
-    .herkenning__raster,
-    .boek__raster,
-    .auteur__raster { grid-template-columns: minmax(0, 1fr); }
-    .opening__beeld { padding-bottom: 2.5rem; margin-left: 1.5rem; }
-    .opening__cover { left: -1.5rem; width: 42%; }
-    .opening__beeld :global(.opening__foto) { aspect-ratio: 4 / 3.6; }
+    .boek__raster { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); min-height: 0; }
+    .opening__cover { justify-items: start; }
+    .opening__cover :global(.cover-beeld),
+    .opening__cover :global(.titelblok) { height: auto; width: min(100%, 22rem); }
+    .herkenning__raster h2,
+    .herkenning__tekst,
+    .afsluiting__binnen h2,
+    .afsluiting__rest,
+    .fragment figure,
+    .fragment__binnen > .knop { grid-column: 1 / -1; }
     .boek__cover { display: none; } /* de cover staat op kleine schermen al in de opening */
-    .auteur__foto { max-width: 30rem; }
+    .auteur__tekst { margin-left: 0; }
+  }
+  @media (max-width: 40rem) {
+    .auteur__foto { float: none; width: 100%; margin: 0 0 var(--space-lg); }
   }
 </style>

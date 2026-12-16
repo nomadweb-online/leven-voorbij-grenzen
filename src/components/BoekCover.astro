@@ -10,8 +10,8 @@ import type { ImageMetadata } from 'astro';
 import { auteur, edities } from '../config/site';
 import { ui, type Taal } from '../i18n/talen';
 
-interface Props { taal: Taal; klein?: boolean; laden?: 'eager' | 'lazy' }
-const { taal, klein = false, laden = 'lazy' } = Astro.props;
+interface Props { taal: Taal; klein?: boolean; groot?: boolean; laden?: 'eager' | 'lazy' }
+const { taal, klein = false, groot = false, laden = 'lazy' } = Astro.props;
 const editie = edities[taal];
 
 const bestanden = import.meta.glob<{ default: ImageMetadata }>(
@@ -27,10 +27,11 @@ const titelWoorden = editie.titel.split(' ');
     <Image
       src={cover}
       alt={ui[taal].cover(editie.titel, auteur, editie.ondertitel)}
-      widths={[280, 420, 640, 840]}
-      sizes={klein ? '(min-width: 60rem) 260px, 45vw' : '(min-width: 60rem) 320px, 60vw'}
+      widths={groot ? [360, 520, 720, 960, 1312] : [280, 420, 640, 840]}
+      sizes={groot ? '(min-width: 60rem) 480px, 90vw' : klein ? '(min-width: 60rem) 260px, 45vw' : '(min-width: 60rem) 320px, 60vw'}
       class:list={['cover-beeld', { klein }]}
       loading={laden}
+      fetchpriority={groot ? 'high' : undefined}
     />
   ) : (
     <div class:list={['titelblok', { klein }]} role="img" aria-label={`${editie.titel}, ${auteur}`}>
@@ -45,15 +46,13 @@ const titelWoorden = editie.titel.split(' ');
 }
 
 <style>
+  /* Plat gedrukt: een dunne rand, geen schaduw */
   .cover-beeld,
   .titelblok {
     width: 100%;
     max-width: 20rem;
-    border-radius: 2px 6px 6px 2px;
-    box-shadow:
-      inset 4px 0 0 var(--rug),
-      0 2px 4px var(--schaduw-dicht),
-      0 24px 48px var(--schaduw-ver);
+    border-radius: var(--radius-card);
+    border: var(--rule-hair) solid var(--color-rule);
   }
   .cover-beeld { height: auto; } /* echte verhoudingen van de cover blijven behouden */
   .klein { max-width: 16rem; }
@@ -65,9 +64,7 @@ const titelWoorden = editie.titel.split(' ');
     flex-direction: column;
     justify-content: space-between;
     padding: 11% 11% 10%;
-    background:
-      radial-gradient(120% 70% at 85% 100%, var(--geel-gloed), transparent 60%),
-      var(--blauw);
+    background: var(--color-accent);
     color: var(--papier);
     overflow: hidden;
     container-type: inline-size;

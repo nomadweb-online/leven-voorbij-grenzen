@@ -1,135 +1,112 @@
-/* Hallmark · checked: 2026-12-16 · genre: editorial (inferred)
- * floor: 0 FAIL · fixed: 9 (7a, 10, 34, 48, 50, 54, 67, 3, 29) · structural: 4 printed (58, 59, 77, 79)
- * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · shape: Long Document (the draw's Bento Grid swapped: the story is read in order; the bento holds the photographs, an index holds the contents) · genre: editorial · theme: Vellum (deal 3/3, seed personal-memoir-progress-about-8c3e·77c671b6·2026-12-16·r0) · redesign: full
+ * hero: Stage · nav: masthead · footer: statement · imagery: photographs (Jan's own) and the cover · signature: the cover of the page's language, printed flat in the first screen · vellum: parchment, the cover blue as the pigment, the site's own faces Fraunces and Source Sans 3
+ * axes: light/high-contrast-serif/cool · posture: committed · contrast: pass · fold: pass · copy: verbatim · job: subscribe · draw: 172cbf · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a book page could fall back on text beside a picture; the cover leads the first screen and the contents read as a printed index with the part numerals in the cover blue */
 /* Hallmark · waive 49b · a.knop--licht wraps only at 320px, onto two balanced centred lines · the label "Vraag een bericht bij verschijnen" is the owner's wording for the book updates and stays */
-/* Hallmark · waive 72 · li.deel overhang is the closed chapter list inside its details element · de hoofdstukken van elk deel blijven ingeklapt tot een lezer ze opent, zichtbare tekst raakt de rand van de kaart niet */
-/* Hallmark · reworded "op zoek naar de zon", "het vertrouwde ter discussie stellen", "de eerste grens oversteken", "een andere manier van leven ontdekken", "de kunst van het langzamer leven", "je leven opnieuw vormgeven na je vijftigste", "voorbij de zon" · 54 folds the proloog, deel and epiloog labels into their headings, words unchanged */
-/* ============================================================
-   HUISSTIJL
-   Kleuren, letters en maten staan hieronder als variabelen.
-   Pas je hier een waarde aan, dan verandert die overal.
-   ============================================================ */
+/* Hallmark · waive 8 · the owner keeps the order of the sections, every one recomposed · de volgorde van de secties blijft zoals de eigenaar die koos, in elke taal en op elke pagina, op hetzelfde paper van de cover */
 
+@import url('./tokens.css');
+@import url('./base.css');
 @import '@fontsource-variable/fraunces/standard.css';
 @import '@fontsource-variable/fraunces/wght-italic.css';
 @import '@fontsource-variable/source-sans-3';
 
+/* ============================================================
+   HUISSTIJL
+   De kleuren, letters en maten staan in tokens.css (thema Vellum,
+   afgestemd op de cover). Hieronder staan de oude namen die de
+   onderdelen gebruiken; ze wijzen naar die tokens.
+   ============================================================ */
+
 :root {
   /* Kleuren */
-  --papier: #f7f1e8;          /* achtergrond: warm gebroken wit */
-  --papier-donker: #efe6d8;   /* iets donkerder vlak */
-  --inkt: #252a28;            /* hoofdtekst: donker antraciet */
-  --inkt-zacht: #4a504d;      /* secundaire tekst */
-  /* Blauw en geel komen uit de boekcover */
-  --blauw: #06367a;           /* knoppen, links en accenten */
-  --blauw-donker: #042a5f;    /* hover en footer */
-  --geel: #fdcc02;            /* accent: alleen decoratief of op blauw */
-  --label: #765400;           /* donker oker voor kleine labels (goed contrast) */
-  --lucht: #dcecf9;           /* zacht hemelsblauw vlak */
-  --lijn: #d9cdbb;
-  --wit: #fffdf7;             /* warm wit in plaats van puur wit */
-  --op-blauw: #eef2f8;        /* tekst op blauw */
-  --op-blauw-zacht: #d6dcea;  /* secundaire tekst op blauw */
-  --selectie: #fde68a;        /* geselecteerde tekst */
-  --wit-rand: rgb(255 253 247 / 0.55);
-  --wit-vlak: rgb(255 253 247 / 0.08);
-  --wit-lijn: rgb(255 253 247 / 0.16);
-  --papier-lijn: rgb(247 241 232 / 0.35);
-  --geel-gloed: rgb(253 204 2 / 0.28);
-  --rug: rgb(37 42 40 / 0.12);          /* rug van de boekcover */
-  --schaduw-dicht: rgb(37 42 40 / 0.12);
-  --schaduw-ver: rgb(37 42 40 / 0.28);
-  --schaduw-menu: rgb(37 42 40 / 0.14);
+  --papier: var(--color-paper);           /* perkament */
+  --papier-donker: var(--color-paper-2);  /* iets donkerder vlak */
+  --inkt: var(--color-ink);               /* omberbruine inkt */
+  --inkt-zacht: var(--color-muted);       /* secundaire tekst */
+  --blauw: var(--color-accent);           /* het coverblauw: knoppen, links, cijfers */
+  --blauw-donker: var(--color-accent-deep);
+  --geel: var(--color-signal);            /* alleen decoratief of op blauw */
+  --label: var(--color-muted);
+  --lijn: var(--color-rule);
+  --wit: var(--color-accent-ink);         /* tekst op blauw */
+  --op-blauw: var(--color-accent-ink);
+  --op-blauw-zacht: var(--color-accent-ink-2);
+  --wit-rand: color-mix(in oklab, var(--color-accent-ink) 55%, transparent);
+  --wit-vlak: color-mix(in oklab, var(--color-accent-ink) 8%, transparent);
+  --wit-lijn: color-mix(in oklab, var(--color-accent-ink) 22%, transparent);
+  --papier-lijn: color-mix(in oklab, var(--color-paper) 35%, transparent);
+  --geel-gloed: color-mix(in oklab, var(--color-signal) 28%, transparent);
 
   /* Letters */
-  --letter-kop: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
-  --letter-tekst: 'Source Sans 3 Variable', 'Segoe UI', system-ui, sans-serif;
+  --letter-kop: var(--font-display);
+  --letter-tekst: var(--font-body);
 
   /* Maten */
   --tekstbreedte: 38rem;
-  --paginabreedte: 72rem;
-  --ruimte-sectie: clamp(4.5rem, 10vw, 8.5rem);
-  --rand: clamp(1.25rem, 5vw, 2.5rem);
-  --radius: 4px;
+  --ruimte-sectie: var(--space-3xl);
+  --radius: var(--radius-card);
 }
 
-*,
-*::before,
-*::after { box-sizing: border-box; }
-
-html {
-  -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
-  overflow-x: clip;
-}
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
 body {
-  margin: 0;
-  background: var(--papier);
-  color: var(--inkt);
-  font-family: var(--letter-tekst);
-  font-size: 1.125rem;         /* 18 pixels */
-  line-height: 1.7;
+  font-size: 1.125rem;         /* lopende tekst 18 pixels */
+  line-height: 1.65;
   text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
 }
 
-img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { font-variation-settings: 'opsz' 96; margin-bottom: var(--space-md); }
+h1 { line-height: 1; }
+h3 { font-variation-settings: 'opsz' 36; }
 
-h1, h2, h3 {
-  font-family: var(--letter-kop);
-  font-weight: 400;
-  line-height: 1.12;
-  letter-spacing: -0.01em;
-  margin: 0 0 1rem;
-  font-variation-settings: 'opsz' 96;
-  text-wrap: balance;
-}
-h1 { font-size: clamp(2.75rem, 7vw, 5.25rem); }
-h2 { font-size: clamp(2rem, 4.4vw, 3.25rem); }
-h3 { font-size: clamp(1.4rem, 2.4vw, 1.75rem); font-variation-settings: 'opsz' 36; }
+p { margin-bottom: var(--space-md); }
+p:last-child { margin-bottom: 0; }
 
-p { margin: 0 0 1.25em; text-wrap: pretty; }
-
-a { color: var(--blauw); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a { color: var(--color-accent); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 a:hover { text-decoration-thickness: 2px; }
 
-:focus-visible {
-  outline: 3px solid var(--blauw);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-::selection { background: var(--selectie); }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 
 /* ---------- Hulpklassen ---------- */
 
-.container {
-  width: 100%;
-  max-width: var(--paginabreedte);
-  margin-inline: auto;
-  padding-inline: var(--rand);
-}
-
 .lees { max-width: var(--tekstbreedte); }
-
 .sectie { padding-block: var(--ruimte-sectie); }
 
+/* De sectienaam staat als kopregel op de lijn, zoals in een gedrukt boek */
 .bovenkop {
   display: block;
-  font-family: var(--letter-tekst);
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--label);
-  margin-bottom: 1rem;
+  padding-top: var(--space-sm);
+  margin-bottom: var(--space-2xl);
+  border-top: var(--rule-hair) solid var(--color-ink);
+  font: 600 var(--text-md)/1.4 var(--font-body);
+  color: var(--color-muted);
 }
 
-.inleiding {
-  font-size: clamp(1.25rem, 2.2vw, 1.45rem);
-  line-height: 1.55;
-  color: var(--inkt);
+.inleiding { font-size: var(--text-lead); line-height: 1.5; }
+
+.dubbel { border-top: var(--rule-double) double var(--color-ink); }
+/* Op een container loopt de lijn alleen over de tekstbreedte, niet over de marge */
+.container.dubbel { position: relative; border-top: 0; }
+.container.dubbel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: var(--gutter);
+  border-top: var(--rule-double) double var(--color-ink);
+}
+
+/* Fijne vezels op een papierband (Vellum) */
+.vezel { position: relative; isolation: isolate; background: var(--color-paper-2); }
+.vezel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: var(--fibre);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.02' numOctaves='4' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.62 0 0 0 0 0.52 0 0 0 0 0.36 0 0 0 0.3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
 }
 
 .visueel-verborgen {
@@ -146,50 +123,32 @@ a:hover { text-decoration-thickness: 2px; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 3.25rem;
-  padding: 0.8rem 1.6rem;
-  border-radius: 999px;
-  border: 2px solid var(--blauw);
-  background: var(--blauw);
-  color: var(--wit);
-  font: 600 1.0625rem/1.2 var(--letter-tekst);
+  min-height: 3rem;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-card);
+  border: var(--rule-hair) solid var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font: 600 1.0625rem/1.2 var(--font-body);
   text-align: center;
   text-wrap: balance;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
 }
-.knop:hover { background: var(--blauw-donker); border-color: var(--blauw-donker); }
-.knop--rand { background: transparent; color: var(--blauw); }
-.knop--rand:hover { background: var(--blauw); color: var(--wit); }
-.knop--licht { background: var(--geel); border-color: var(--geel); color: var(--blauw-donker); }
-.knop--licht:hover { background: var(--wit); border-color: var(--wit); color: var(--blauw-donker); }
-.knop:active { transform: translateY(1px); }
+.knop:hover { background: var(--color-accent-deep); border-color: var(--color-accent-deep); }
+.knop:active { background: var(--color-ink); border-color: var(--color-ink); }
+.knop--rand { background: transparent; color: var(--color-ink); border-color: var(--color-ink); }
+.knop--rand:hover { background: var(--color-accent-soft); border-color: var(--color-accent); color: var(--color-accent-deep); }
+.knop--rand:active { background: var(--color-paper-3); }
+.knop--licht { background: var(--color-signal); border-color: var(--color-signal); color: var(--color-accent-deep); }
+.knop--licht:hover { background: var(--color-paper); border-color: var(--color-paper); color: var(--color-accent-deep); }
+.knop--licht:active { background: var(--color-accent-ink-2); border-color: var(--color-accent-ink-2); }
 .knop:disabled,
-.knop[aria-disabled='true'] { opacity: 0.55; cursor: not-allowed; transform: none; }
+.knop[aria-disabled='true'] { opacity: 0.55; cursor: not-allowed; }
 
-.knoppen { display: flex; flex-wrap: wrap; gap: 0.875rem; }
+.knoppen { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 
 /* ---------- Lopende tekst uit Markdown ---------- */
 
-.proza p:last-child { margin-bottom: 0; }
 .proza em { font-style: italic; }
-
-/* ---------- Rustige beweging bij het verschijnen ---------- */
-
-@media (prefers-reduced-motion: no-preference) {
-  .verschijn {
-    animation: verschijn 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-  .verschijn--later { animation-delay: 0.15s; }
-  @keyframes verschijn {
-    from { opacity: 0; transform: translateY(14px); }
-    to { opacity: 1; transform: none; }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; animation: none !important; }
-}
