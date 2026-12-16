@@ -61,21 +61,21 @@ const home = link('home', taal);
 </Basis>
 
 <style>
-  .pagina { padding-block: var(--space-2xl) var(--ruimte-sectie); }
+  .pagina { padding-block: clamp(2rem, 5vw, 4rem) var(--ruimte-sectie); }
   .pagina__binnen { max-width: 46rem; }
   .terug {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-xs);
+    gap: 0.5rem;
     min-height: 3rem;
     font-weight: 600;
     text-decoration: none;
   }
   .terug:hover { text-decoration: underline; }
   .pagina__kop {
-    margin: var(--space-2xl) 0 var(--space-xl);
-    padding-bottom: var(--space-xl);
-    border-bottom: var(--rule-double) double var(--color-ink);
+    margin: clamp(2rem, 6vw, 4rem) 0 clamp(2.5rem, 5vw, 3.5rem);
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--lijn);
   }
   .pagina__kop h1 { font-size: clamp(2.4rem, 6vw, 4rem); }
   .pagina__bron { margin: 0; color: var(--inkt-zacht); font-style: italic; }
@@ -96,24 +96,25 @@ const home = link('home', taal);
   .tekst p:last-child { margin-bottom: 0; }
 
   .noot {
-    margin: var(--space-xl) 0 0;
-    font-size: var(--text-md);
+    margin: 2.5rem 0 0;
+    font-size: 1rem;
     color: var(--inkt-zacht);
   }
 
   .verder {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: var(--space-xl);
+    grid-template-columns: auto 1fr;
+    gap: 2rem;
     align-items: center;
-    margin-top: var(--space-2xl);
-    padding: var(--space-xl) 0 0;
-    border-top: var(--rule-hair) solid var(--color-ink);
+    margin-top: clamp(3rem, 7vw, 5rem);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    background: var(--papier-donker);
+    border-radius: 6px;
   }
   .verder :global(.titelblok),
   .verder :global(.cover-beeld) { width: 9rem; }
   .verder h2 { font-size: clamp(1.6rem, 3vw, 2rem); }
-  .terug--onder { margin-top: var(--space-xl); }
+  .terug--onder { margin-top: 2.5rem; }
 
   @media (max-width: 40rem) {
     .verder { grid-template-columns: 1fr; }

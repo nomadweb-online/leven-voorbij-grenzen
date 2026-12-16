@@ -75,25 +75,21 @@ const paginaUrl = Astro.site ? absoluut(Astro.url.pathname, taal) : undefined;
     <main id="hoofdinhoud" tabindex="-1">
       <slot />
     </main>
-    <Voet taal={taal} pagina={pagina ?? 'home'}><slot name="afsluiting" slot="afsluiting" /></Voet>
+    <Voet taal={taal} pagina={pagina ?? 'home'} />
   </body>
 </html>
-
-<style is:global>
-  html, body { overflow-x: clip; }
-</style>
 
 <style>
   /* Vast in beeld, ook als je met Tab terugkomt vanaf onderaan de pagina */
   .overslaan {
     position: fixed;
-    left: var(--space-md);
-    top: calc(-1 * var(--space-2xl));
+    left: 1rem;
+    top: -4rem;
     z-index: 100;
-    padding: var(--space-sm) var(--space-lg);
+    padding: 0.75rem 1.25rem;
     background: var(--blauw);
     color: var(--wit);
     border-radius: var(--radius);
   }
-  .overslaan:focus { top: var(--space-md); }
+  .overslaan:focus { top: 1rem; }
 </style>

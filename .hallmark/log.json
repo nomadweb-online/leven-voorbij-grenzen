@@ -1,39 +1,6 @@
 [
  {
   "mode": "redesign",
-  "depth": "full",
-  "scope": "page",
-  "shape": "Long Document (swapped from Bento Grid)",
-  "theme": "vellum",
-  "axes": "light/high-contrast-serif/cool",
-  "hero": "Stage",
-  "nav": "masthead",
-  "footer": "statement",
-  "imagery": "photographs and the cover",
-  "photos": [],
-  "entry": "the cover",
-  "fingerprint": "long-document/stage/masthead/statement/index/bento",
-  "sections": [
-   "hero",
-   "statement",
-   "book",
-   "index",
-   "bento",
-   "author",
-   "excerpt",
-   "pigment band",
-   "footer statement"
-  ],
-  "signature": "the cover of the page language, printed flat in the first screen",
-  "waived": [
-   "8",
-   "49b"
-  ],
-  "prompt": "personal memoir in progress, nl and en",
-  "date": "2026-12-16"
- },
- {
-  "mode": "redesign",
   "depth": "polish",
   "scope": "site",
   "prompt": "book landing site for Leven voorbij grenzen",

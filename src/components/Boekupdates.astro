@@ -59,49 +59,46 @@ const heeftDienst = Boolean(boekupdates.formulierActie);
 </section>
 
 <style>
-  /* Het blauwe veld: de enige band in het pigment */
   .updates {
-    background: var(--color-field);
-    color: var(--color-accent-ink);
-    border-top: var(--rule-double) solid var(--color-signal);
+    background: var(--blauw);
+    color: var(--papier);
   }
   .updates__binnen {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: var(--space-3xl);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 5rem);
     align-items: end;
   }
-  .updates .bovenkop { color: var(--color-signal); border-top-color: var(--color-accent-ink-2); }
-  .updates h2 { color: var(--color-accent-ink); }
+  .updates .bovenkop { color: var(--geel); }
   .updates p { max-width: 34rem; }
-  .updates a:not(.knop) { color: var(--color-accent-ink); }
+  .updates a:not(.knop) { color: var(--wit); }
   .updates a:focus-visible,
   .updates button:focus-visible,
-  .updates input:focus-visible { outline-color: var(--color-signal); }
+  .updates input:focus-visible { outline-color: var(--geel); }
   .updates__klein {
-    margin: var(--space-md) 0 0;
-    font-size: var(--text-md);
-    color: var(--color-accent-ink-2);
+    margin: 1.25rem 0 0;
+    font-size: 1rem;
+    color: var(--op-blauw-zacht);
   }
   /* Groter tikvlak voor de links in de uitleg (minstens 24 pixels hoog) */
   .updates__klein a {
     display: inline-block;
-    padding-block: var(--space-2xs);
+    padding-block: 0.25rem;
   }
-  .formulier { display: grid; gap: var(--space-xs); }
+  .formulier { display: grid; gap: 0.5rem; }
   .formulier label { font-weight: 600; }
   .formulier input {
-    min-height: 3rem;
-    padding: var(--space-sm) var(--space-md);
-    margin-bottom: var(--space-sm);
-    border: var(--rule-hair) solid var(--wit-rand);
-    border-radius: var(--radius-card);
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--wit-rand);
+    border-radius: var(--radius);
     background: var(--wit-vlak);
-    color: var(--color-accent-ink);
+    color: var(--wit);
     font: inherit;
   }
   .formulier button { justify-self: start; cursor: pointer; }
   @media (max-width: 48rem) {
-    .updates__binnen { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+    .updates__binnen { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
