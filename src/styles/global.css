@@ -1,0 +1,169 @@
+/* ============================================================
+   HUISSTIJL
+   Kleuren, letters en maten staan hieronder als variabelen.
+   Pas je hier een waarde aan, dan verandert die overal.
+   ============================================================ */
+
+@import '@fontsource-variable/fraunces/standard.css';
+@import '@fontsource-variable/fraunces/wght-italic.css';
+@import '@fontsource-variable/source-sans-3';
+
+:root {
+  /* Kleuren */
+  --papier: #f7f1e8;          /* achtergrond: warm gebroken wit */
+  --papier-donker: #efe6d8;   /* iets donkerder vlak */
+  --inkt: #252a28;            /* hoofdtekst: donker antraciet */
+  --inkt-zacht: #4a504d;      /* secundaire tekst */
+  --groen: #234d44;           /* knoppen en accenten */
+  --groen-donker: #1a3a33;
+  --terracotta: #b4543c;      /* aanvullend accent */
+  --terracotta-tekst: #9e4532;/* terracotta voor kleine tekst (beter contrast) */
+  --lijn: #d9cdbb;
+
+  /* Letters */
+  --letter-kop: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --letter-tekst: 'Source Sans 3 Variable', 'Segoe UI', system-ui, sans-serif;
+
+  /* Maten */
+  --tekstbreedte: 38rem;
+  --paginabreedte: 72rem;
+  --ruimte-sectie: clamp(4.5rem, 10vw, 8.5rem);
+  --rand: clamp(1.25rem, 5vw, 2.5rem);
+  --radius: 4px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--inkt);
+  font-family: var(--letter-tekst);
+  font-size: 1.125rem;         /* 18 pixels */
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3 {
+  font-family: var(--letter-kop);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  margin: 0 0 1rem;
+  font-variation-settings: 'opsz' 96;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.75rem, 7vw, 5.25rem); }
+h2 { font-size: clamp(2rem, 4.4vw, 3.25rem); }
+h3 { font-size: clamp(1.4rem, 2.4vw, 1.75rem); font-variation-settings: 'opsz' 36; }
+
+p { margin: 0 0 1.25em; text-wrap: pretty; }
+
+a { color: var(--groen); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection { background: #e3cfa9; }
+
+/* ---------- Hulpklassen ---------- */
+
+.container {
+  width: 100%;
+  max-width: var(--paginabreedte);
+  margin-inline: auto;
+  padding-inline: var(--rand);
+}
+
+.lees { max-width: var(--tekstbreedte); }
+
+.sectie { padding-block: var(--ruimte-sectie); }
+
+.bovenkop {
+  display: block;
+  font-family: var(--letter-tekst);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--terracotta-tekst);
+  margin-bottom: 1rem;
+}
+
+.inleiding {
+  font-size: clamp(1.25rem, 2.2vw, 1.45rem);
+  line-height: 1.55;
+  color: var(--inkt);
+}
+
+.visueel-verborgen {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+/* ---------- Knoppen ---------- */
+
+.knop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  border: 2px solid var(--groen);
+  background: var(--groen);
+  color: #fff;
+  font: 600 1.0625rem/1.2 var(--letter-tekst);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.knop:hover { background: var(--groen-donker); border-color: var(--groen-donker); }
+.knop--rand { background: transparent; color: var(--groen); }
+.knop--rand:hover { background: var(--groen); color: #fff; }
+.knop--licht { background: var(--papier); border-color: var(--papier); color: var(--groen); }
+.knop--licht:hover { background: #fff; border-color: #fff; color: var(--groen-donker); }
+
+.knoppen { display: flex; flex-wrap: wrap; gap: 0.875rem; }
+
+/* ---------- Lopende tekst uit Markdown ---------- */
+
+.proza p:last-child { margin-bottom: 0; }
+.proza em { font-style: italic; }
+
+/* ---------- Rustige beweging bij het verschijnen ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .verschijn {
+    animation: verschijn 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .verschijn--later { animation-delay: 0.15s; }
+  @keyframes verschijn {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

@@ -1,0 +1,82 @@
+---
+import { boek, site } from '../config/site';
+const jaar = new Date().getFullYear();
+---
+
+<footer class="voet">
+  <div class="container voet__binnen">
+    <div>
+      <p class="voet__titel">{boek.titel}</p>
+      <p class="voet__tekst">{boek.status} van {boek.auteur}</p>
+    </div>
+
+    <nav aria-label="Meer van Jan">
+      <h2 class="voet__kop">Meer lezen</h2>
+      <ul>
+        {site.websites.map((w) => <li><a href={w.url}>{w.naam}</a></li>)}
+        {site.sociaal.map((s) => <li><a href={s.url}>{s.naam}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav aria-label="Informatie">
+      <h2 class="voet__kop">Informatie</h2>
+      <ul>
+        <li><a href="/leesfragment/">Leesfragment</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container">
+    <p class="voet__klein">© {jaar} {boek.auteur}. Foto's uit het eigen archief van Szilvia en Jan.</p>
+  </div>
+</footer>
+
+<style>
+  .voet {
+    background: var(--groen-donker);
+    color: #efe8dc;
+    padding-block: 4rem 2rem;
+    font-size: 1rem;
+  }
+  .voet__binnen {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+  .voet__titel {
+    font-family: var(--letter-kop);
+    font-size: 1.75rem;
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+  .voet__tekst { color: #d6cdbf; }
+  .voet__kop {
+    font-family: var(--letter-tekst);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #d6cdbf;
+    margin-bottom: 0.75rem;
+  }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { margin-bottom: 0.25rem; }
+  a {
+    color: #fff;
+    display: inline-block;
+    padding-block: 0.35rem;
+    overflow-wrap: anywhere;
+  }
+  a:focus-visible { outline-color: #f0b4a3; }
+  .voet__klein {
+    margin: 3rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.16);
+    font-size: 0.9375rem;
+    color: #d6cdbf;
+  }
+  @media (max-width: 48rem) {
+    .voet__binnen { grid-template-columns: 1fr; gap: 2rem; }
+  }
+</style>

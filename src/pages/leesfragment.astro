@@ -1,0 +1,113 @@
+---
+import Basis from '../layouts/Basis.astro';
+import BoekCover from '../components/BoekCover.astro';
+import { boek } from '../config/site';
+import { fragmentAlineas, fragmentBron } from '../content/leesfragment';
+---
+
+<Basis
+  titel={`Leesfragment | ${boek.titel} | ${boek.auteur}`}
+  beschrijving={`Lees een kort fragment uit het manuscript in wording van ${boek.titel}, het nieuwe boek van ${boek.auteur}.`}
+>
+  <article class="pagina">
+    <div class="container pagina__binnen">
+      <a class="terug" href="/">
+        <span aria-hidden="true">←</span> Terug naar de homepage
+      </a>
+
+      <header class="pagina__kop">
+        <span class="bovenkop">Leesfragment</span>
+        <h1>Er bleek een heel leven omheen te passen</h1>
+        <p class="pagina__bron">{fragmentBron}</p>
+      </header>
+
+      <div class="tekst">
+        {fragmentAlineas.map((a) => <p>{a}</p>)}
+      </div>
+
+      <p class="noot">
+        Dit fragment komt uit een manuscript in wording. De definitieve tekst kan nog veranderen.
+      </p>
+
+      <aside class="verder" aria-labelledby="verder-kop">
+        <BoekCover klein />
+        <div>
+          <h2 id="verder-kop">Benieuwd naar de rest?</h2>
+          <p>
+            Bekijk hoe het boek is opgebouwd, of laat weten dat je een bericht wilt
+            wanneer het verschijnt.
+          </p>
+          <div class="knoppen">
+            <a class="knop" href="/#de-inhoud">Bekijk de inhoud</a>
+            <a class="knop knop--rand" href="/#boekupdates">Blijf op de hoogte</a>
+          </div>
+        </div>
+      </aside>
+
+      <a class="terug terug--onder" href="/">
+        <span aria-hidden="true">←</span> Terug naar de homepage
+      </a>
+    </div>
+  </article>
+</Basis>
+
+<style>
+  .pagina { padding-block: clamp(2rem, 5vw, 4rem) var(--ruimte-sectie); }
+  .pagina__binnen { max-width: 46rem; }
+  .terug {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .terug:hover { text-decoration: underline; }
+  .pagina__kop {
+    margin: clamp(2rem, 6vw, 4rem) 0 clamp(2.5rem, 5vw, 3.5rem);
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--lijn);
+  }
+  .pagina__kop h1 { font-size: clamp(2.4rem, 6vw, 4rem); }
+  .pagina__bron { margin: 0; color: var(--inkt-zacht); font-style: italic; }
+
+  .tekst {
+    font-family: var(--letter-kop);
+    font-variation-settings: 'opsz' 24;
+    font-size: clamp(1.2rem, 2vw, 1.35rem);
+    line-height: 1.75;
+  }
+  .tekst p:first-child::first-letter {
+    float: left;
+    font-size: 3.6em;
+    line-height: 0.85;
+    padding: 0.08em 0.1em 0 0;
+    color: var(--groen);
+  }
+  .tekst p:last-child { margin-bottom: 0; }
+
+  .noot {
+    margin: 2.5rem 0 0;
+    font-size: 1rem;
+    color: var(--inkt-zacht);
+  }
+
+  .verder {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2rem;
+    align-items: center;
+    margin-top: clamp(3rem, 7vw, 5rem);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    background: var(--papier-donker);
+    border-radius: 6px;
+  }
+  .verder :global(.titelblok),
+  .verder :global(.cover-beeld) { width: 9rem; }
+  .verder h2 { font-size: clamp(1.6rem, 3vw, 2rem); }
+  .terug--onder { margin-top: 2.5rem; }
+
+  @media (max-width: 40rem) {
+    .verder { grid-template-columns: 1fr; }
+  }
+</style>

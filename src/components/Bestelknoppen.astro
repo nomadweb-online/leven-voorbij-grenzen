@@ -1,0 +1,24 @@
+---
+/**
+ * Bestelknoppen verschijnen vanzelf zodra er verkooplinks zijn
+ * ingevuld in src/config/site.ts (boek.verkooplinks).
+ */
+import { boek } from '../config/site';
+const links = boek.verkooplinks.filter((l) => l.url);
+---
+
+{
+  links.length > 0 && (
+    <div class="bestel">
+      {boek.prijs && <p class="bestel__prijs">{boek.prijs}</p>}
+      <div class="knoppen">
+        {links.map((l) => <a class="knop" href={l.url}>{l.naam}</a>)}
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .bestel { margin-top: 1.5rem; }
+  .bestel__prijs { font-weight: 600; margin-bottom: 0.75rem; }
+</style>

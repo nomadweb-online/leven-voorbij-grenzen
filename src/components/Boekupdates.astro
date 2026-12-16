@@ -1,0 +1,100 @@
+---
+/**
+ * Boekupdates. Instellen gebeurt in src/config/site.ts bij 'boekupdates'.
+ * - Geen dienst gekoppeld: een knop die het mailprogramma opent.
+ * - Wel gekoppeld: een gewoon formulier (naam en mailadres) dat
+ *   rechtstreeks naar de inschrijfdienst gaat. De dienst toont zelf
+ *   de bevestiging, pas nadat de inschrijving is verwerkt.
+ */
+import { boekupdates, site } from '../config/site';
+
+const mailLink =
+  `mailto:${site.contactEmail}` +
+  `?subject=${encodeURIComponent(boekupdates.mailOnderwerp)}` +
+  `&body=${encodeURIComponent(boekupdates.mailTekst)}`;
+const heeftDienst = Boolean(boekupdates.formulierActie);
+---
+
+<section id="boekupdates" class="updates sectie" aria-labelledby="updates-kop">
+  <div class="container updates__binnen">
+    <div class="updates__tekst">
+      <span class="bovenkop">Boekupdates</span>
+      <h2 id="updates-kop">Blijf op de hoogte van het boek</h2>
+      <p>
+        Het boek is nog in wording. Wil je weten wanneer het verschijnt, of als er
+        nieuws is over het schrijven? Dan laat ik het je graag weten. Je ontvangt
+        alleen berichten over dit boek.
+      </p>
+    </div>
+
+    <div class="updates__actie">
+      {
+        heeftDienst ? (
+          <form class="formulier" method="post" action={boekupdates.formulierActie}>
+            <label for="update-naam">Je naam</label>
+            <input id="update-naam" name={boekupdates.veldNaam} type="text" autocomplete="name" required />
+            <label for="update-email">Je mailadres</label>
+            <input id="update-email" name={boekupdates.veldEmail} type="email" autocomplete="email" required />
+            {Object.entries(boekupdates.verborgenVelden).map(([naam, waarde]) => (
+              <input type="hidden" name={naam} value={waarde} />
+            ))}
+            <button class="knop knop--licht" type="submit">Ontvang boekupdates</button>
+            <p class="updates__klein">
+              Je ontvangt alleen berichten over dit boek en kunt je altijd afmelden. Lees meer in de{' '}
+              <a href="/privacy/">privacyinformatie</a>.
+            </p>
+          </form>
+        ) : (
+          <div>
+            <a class="knop knop--licht" href={mailLink}>Vraag een bericht bij verschijnen</a>
+            <p class="updates__klein">
+              Deze knop opent je eigen mailprogramma met een kort bericht aan Jan. Na het
+              versturen krijg je een bericht wanneer er nieuws over het boek is. Werkt de
+              knop niet, mail dan naar <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
+            </p>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .updates {
+    background: var(--groen);
+    color: var(--papier);
+  }
+  .updates__binnen {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: end;
+  }
+  .updates .bovenkop { color: #f0b4a3; }
+  .updates p { max-width: 34rem; }
+  .updates a:not(.knop) { color: #fff; }
+  .updates a:focus-visible,
+  .updates button:focus-visible,
+  .updates input:focus-visible { outline-color: #f0b4a3; }
+  .updates__klein {
+    margin: 1.25rem 0 0;
+    font-size: 1rem;
+    color: #dfe7e3;
+  }
+  .formulier { display: grid; gap: 0.5rem; }
+  .formulier label { font-weight: 600; }
+  .formulier input {
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    border: 1px solid rgb(247 241 232 / 0.5);
+    border-radius: var(--radius);
+    background: rgb(255 255 255 / 0.08);
+    color: #fff;
+    font: inherit;
+  }
+  .formulier button { justify-self: start; cursor: pointer; }
+  @media (max-width: 48rem) {
+    .updates__binnen { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,2 @@
+Zet hier de echte boekcover (jpg, png of webp).
+De website gebruikt automatisch de eerste afbeelding in deze map.

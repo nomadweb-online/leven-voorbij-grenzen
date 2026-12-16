@@ -1,0 +1,153 @@
+---
+import { proloog, delen, epiloog } from '../content/inhoud';
+const romeins = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+---
+
+<section id="de-inhoud" class="delen sectie" aria-labelledby="inhoud-kop">
+  <div class="container">
+    <header class="delen__kop">
+      <span class="bovenkop">De inhoud</span>
+      <h2 id="inhoud-kop">Een proloog, vijf delen en een epiloog</h2>
+      <p class="inleiding lees">
+        Een inkijk in het boek zoals het nu wordt geschreven. De indeling kan tijdens
+        het schrijven nog veranderen.
+      </p>
+    </header>
+
+    <article class="deel deel--rand" aria-labelledby="proloog-kop">
+      <span class="deel__label">Proloog</span>
+      <h3 id="proloog-kop">{proloog.titel.replace('Proloog: ', '').replace(/^./, (l) => l.toUpperCase())}</h3>
+      <p>{proloog.toelichting}</p>
+      <details>
+        <summary>De {proloog.hoofdstukken.length} korte hoofdstukken van de proloog</summary>
+        <ul class="hoofdstukken">
+          {proloog.hoofdstukken.map((h) => <li>{h}</li>)}
+        </ul>
+      </details>
+    </article>
+
+    <div class="delen__raster">
+    <ol class="delen__lijst">
+      {
+        delen.map((deel, i) => (
+          <li class="deel">
+            <span class="deel__label">Deel {romeins[i]}</span>
+            <h3>{deel.titel}</h3>
+            <p>{deel.toelichting}</p>
+            <details>
+              <summary>Hoofdstukken {deel.hoofdstukken[0].nr} tot en met {deel.hoofdstukken.at(-1)?.nr}</summary>
+              <ol class="hoofdstukken" start={deel.hoofdstukken[0].nr}>
+                {deel.hoofdstukken.map((h) => <li value={h.nr}><span class="nr">{h.nr}.</span> {h.titel}</li>)}
+              </ol>
+            </details>
+          </li>
+        ))
+      }
+    </ol>
+
+    <article class="deel deel--epiloog" aria-labelledby="epiloog-kop">
+      <span class="deel__label">Epiloog</span>
+      <h3 id="epiloog-kop">{epiloog.titel.replace('Epiloog: ', '').replace(/^./, (l) => l.toUpperCase())}</h3>
+      <p>{epiloog.toelichting}</p>
+    </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .delen { background: var(--papier-donker); }
+  .delen__kop { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+
+  .delen__lijst { display: contents; }
+  .delen__raster {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  }
+  .deel {
+    display: flex;
+    flex-direction: column;
+    background: var(--papier);
+    border-radius: 6px;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-top: 3px solid var(--groen);
+  }
+  .deel p { color: var(--inkt-zacht); flex-grow: 1; }
+  .deel--rand {
+    border-top: 0;
+    border-left: 3px solid var(--terracotta);
+    background: transparent;
+    padding-block: 1rem;
+    max-width: 48rem;
+  }
+  .deel--rand p { flex-grow: 0; }
+  .deel--epiloog {
+    border-top: 0;
+    background: transparent;
+    border: 1px solid var(--lijn);
+    border-left: 3px solid var(--terracotta);
+    justify-content: center;
+  }
+  .deel--epiloog p { flex-grow: 0; margin-bottom: 0; }
+  .deel__label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--terracotta-tekst);
+    margin-bottom: 0.5rem;
+  }
+
+  details { border-top: 1px solid var(--lijn); }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3rem;
+    padding-block: 0.75rem 0.25rem;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+    color: var(--groen);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: '';
+    flex: none;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform 0.2s ease;
+  }
+  details[open] summary::after { transform: translateY(15%) rotate(-135deg); }
+  summary:hover { text-decoration: underline; }
+
+  .hoofdstukken {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+  }
+  .hoofdstukken li {
+    padding: 0.5rem 0;
+    border-bottom: 1px dotted var(--lijn);
+    line-height: 1.45;
+  }
+  .hoofdstukken li:last-child { border-bottom: 0; }
+  .nr {
+    display: inline-block;
+    min-width: 1.9rem;
+    font-family: var(--letter-kop);
+    color: var(--terracotta-tekst);
+  }
+  .deel--rand .hoofdstukken {
+    columns: 2 18rem;
+    column-gap: 2.5rem;
+  }
+  .deel--rand .hoofdstukken li { break-inside: avoid; }
+</style>
