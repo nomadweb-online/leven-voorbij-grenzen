@@ -10,7 +10,7 @@
  */
 
 export const boek = {
-  titel: 'Leven voorbij grenzen',
+  titel: 'Leven voorbij grenzen!',
   auteur: 'Jan van Kuijk',
   taal: 'nl',
   /** Zichtbare status op de website. */
@@ -98,7 +98,7 @@ export const boekupdates = {
   verborgenVelden: {} as Record<string, string>,
 
   /** Onderwerp en tekst van het bericht bij de mailknop. */
-  mailOnderwerp: 'Graag een bericht bij verschijnen van Leven voorbij grenzen',
+  mailOnderwerp: 'Graag een bericht bij verschijnen van Leven voorbij grenzen!',
   mailTekst:
-    'Hallo Jan,\n\nIk wil graag een bericht ontvangen wanneer er nieuws is over Leven voorbij grenzen.\n\nMijn naam:\n',
+    'Hallo Jan,\n\nIk wil graag een bericht ontvangen wanneer er nieuws is over Leven voorbij grenzen!\n\nMijn naam:\n',
 };

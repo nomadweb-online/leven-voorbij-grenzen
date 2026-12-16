@@ -4,6 +4,7 @@
  * Witregels scheiden de alinea's.
  */
 import tekst from './teksten/leesfragment.md?raw';
+import { boek } from '../config/site';
 
 export const fragmentAlineas = tekst
   .split(/\n\s*\n/)
@@ -11,7 +12,7 @@ export const fragmentAlineas = tekst
   .filter(Boolean);
 
 /** Onderschrift bij het fragment. */
-export const fragmentBron = 'Uit het manuscript in wording van Leven voorbij grenzen';
+export const fragmentBron = `Uit het manuscript in wording van ${boek.titel}`;
 
 /** Welke alinea's de homepage als voorproefje toont (tellen vanaf 0). */
 export const voorproefje = [1, 3].map((i) => fragmentAlineas[i]).filter(Boolean);
