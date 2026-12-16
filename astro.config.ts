@@ -5,8 +5,14 @@ import { domeinenGebruiken } from './src/lib/domeinen';
 
 // Met eigen domeinen (src/config/site.ts) is het Nederlandse domein de basis.
 // Anders gebruiken we op Vercel het automatische projectadres voor deelvoorbeelden.
-const vercelAdres = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+// Zolang de eigen domeinen niet actief zijn, geeft Vercel er soms toch één
+// als productieadres door; dan houden we het vaste vercel.app-adres aan.
+const eigenHosts = Object.values(site.domeinen).map((d) => new URL(d).host);
+const productieHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const vercelAdres = productieHost
+  ? eigenHosts.includes(productieHost.replace(/^www\./, ''))
+    ? 'https://leven-voorbij-grenzen.vercel.app'
+    : `https://${productieHost}`
   : undefined;
 
 export default defineConfig({
