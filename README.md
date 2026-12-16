@@ -247,3 +247,18 @@ Wil je eerst kijken? Werk in een aparte branch (`git switch -c nieuwe-tekst`)
 en push die. Vercel maakt dan een voorbeeldversie met een eigen adres. Bevalt
 het, voeg de branch dan samen met `main` (op GitHub via een pull request).
 Ook kun je kleine tekstwijzigingen direct op github.com in de browser maken.
+
+---
+
+## Skill: Hallmark
+
+In `.claude/skills/hallmark/` staat de design-skill
+[Hallmark](https://github.com/Nutlope/hallmark) (versie 2.0.0, MIT-licentie,
+zie het `LICENSE`-bestand in die map). Claude Code laadt hem vanzelf in elke
+sessie die met deze repository werkt. Je roept hem aan met
+`/hallmark audit <pad>` (alleen een rapport) of `/hallmark redesign <pad>`
+(een nieuw ontwerp dat de inhoud behoudt). Hallmark gebruik je alleen als je
+hem bij naam noemt; gewone wijzigingen gaan in de stijl van deze website.
+In `.hallmark/` houdt de skill zijn eigen logboek bij.
+
+Bijwerken: vervang de map door de nieuwste versie uit de Hallmark-repository.
