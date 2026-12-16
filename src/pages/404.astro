@@ -1,14 +1,26 @@
 ---
 import Basis from '../layouts/Basis.astro';
-import { boek } from '../config/site';
+import { edities } from '../config/site';
+import { paden } from '../i18n/talen';
 ---
 
-<Basis titel={`Pagina niet gevonden | ${boek.titel}`} beschrijving="Deze pagina bestaat niet (meer).">
+<Basis
+  taal="nl"
+  titel={`Pagina niet gevonden | ${edities.nl.titel}`}
+  beschrijving="Deze pagina bestaat niet (meer)."
+>
   <section class="sectie">
     <div class="container lees">
       <h1>Deze pagina bestaat niet</h1>
       <p class="inleiding">Misschien is de link veranderd. Op de homepage vind je alles over het boek.</p>
-      <a class="knop" href="/">Naar de homepage</a>
+      <a class="knop" href={paden.home.nl}>Naar de homepage</a>
+      <p class="engels" lang="en">
+        This page does not exist. <a href={paden.home.en}>Go to the English home page</a>.
+      </p>
     </div>
   </section>
 </Basis>
+
+<style>
+  .engels { margin-top: 2.5rem; color: var(--inkt-zacht); }
+</style>

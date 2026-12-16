@@ -1,0 +1,122 @@
+---
+/**
+ * De pagina met het leesfragment, voor beide talen.
+ * Gebruikt door src/pages/leesfragment.astro en src/pages/en/excerpt.astro.
+ */
+import Basis from '../../layouts/Basis.astro';
+import BoekCover from '../BoekCover.astro';
+import { auteur, edities } from '../../config/site';
+import { fragmentAlineas } from '../../content/leesfragment';
+import { paden, ui, type Taal } from '../../i18n/talen';
+
+interface Props { taal: Taal }
+const { taal } = Astro.props;
+const boek = edities[taal];
+const t = ui[taal];
+const f = t.fragment;
+const home = paden.home[taal];
+---
+
+<Basis
+  taal={taal}
+  pagina="fragment"
+  titel={`${f.paginaTitel} | ${boek.titel} | ${auteur}`}
+  beschrijving={f.paginaBeschrijving(boek.titel, auteur)}
+>
+  <article class="pagina">
+    <div class="container pagina__binnen">
+      <a class="terug" href={home}>
+        <span aria-hidden="true">←</span> {t.terug}
+      </a>
+
+      <header class="pagina__kop">
+        <span class="bovenkop">{f.label}</span>
+        <h1>{f.kop}</h1>
+        <p class="pagina__bron">{f.bron(boek.titel)}</p>
+      </header>
+
+      <div class="tekst">
+        {fragmentAlineas[taal].map((a) => <p>{a}</p>)}
+      </div>
+
+      <p class="noot">{f.noot}</p>
+
+      <aside class="verder" aria-labelledby="verder-kop">
+        <BoekCover taal={taal} klein />
+        <div>
+          <h2 id="verder-kop">{f.verderKop}</h2>
+          <p>{f.verderTekst}</p>
+          <div class="knoppen">
+            <a class="knop" href={`${home}#${t.anker.inhoud}`}>{f.bekijkInhoud}</a>
+            <a class="knop knop--rand" href={`${home}#${t.anker.updates}`}>{t.home.blijfOpDeHoogte}</a>
+          </div>
+        </div>
+      </aside>
+
+      <a class="terug terug--onder" href={home}>
+        <span aria-hidden="true">←</span> {t.terug}
+      </a>
+    </div>
+  </article>
+</Basis>
+
+<style>
+  .pagina { padding-block: clamp(2rem, 5vw, 4rem) var(--ruimte-sectie); }
+  .pagina__binnen { max-width: 46rem; }
+  .terug {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .terug:hover { text-decoration: underline; }
+  .pagina__kop {
+    margin: clamp(2rem, 6vw, 4rem) 0 clamp(2.5rem, 5vw, 3.5rem);
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--lijn);
+  }
+  .pagina__kop h1 { font-size: clamp(2.4rem, 6vw, 4rem); }
+  .pagina__bron { margin: 0; color: var(--inkt-zacht); font-style: italic; }
+
+  .tekst {
+    font-family: var(--letter-kop);
+    font-variation-settings: 'opsz' 24;
+    font-size: clamp(1.2rem, 2vw, 1.35rem);
+    line-height: 1.75;
+  }
+  .tekst p:first-child::first-letter {
+    float: left;
+    font-size: 3.6em;
+    line-height: 0.85;
+    padding: 0.08em 0.1em 0 0;
+    color: var(--blauw);
+  }
+  .tekst p:last-child { margin-bottom: 0; }
+
+  .noot {
+    margin: 2.5rem 0 0;
+    font-size: 1rem;
+    color: var(--inkt-zacht);
+  }
+
+  .verder {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2rem;
+    align-items: center;
+    margin-top: clamp(3rem, 7vw, 5rem);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    background: var(--papier-donker);
+    border-radius: 6px;
+  }
+  .verder :global(.titelblok),
+  .verder :global(.cover-beeld) { width: 9rem; }
+  .verder h2 { font-size: clamp(1.6rem, 3vw, 2rem); }
+  .terug--onder { margin-top: 2.5rem; }
+
+  @media (max-width: 40rem) {
+    .verder { grid-template-columns: 1fr; }
+  }
+</style>

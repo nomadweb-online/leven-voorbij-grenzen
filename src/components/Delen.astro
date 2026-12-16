@@ -1,25 +1,29 @@
 ---
-import { proloog, delen, epiloog } from '../content/inhoud';
+import { inhoud } from '../content/inhoud';
+import { ui, type Taal } from '../i18n/talen';
+interface Props { taal: Taal }
+const { taal } = Astro.props;
+const t = ui[taal].delen;
+const { proloog, delen, epiloog } = inhoud[taal];
 const romeins = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+/** 'Proloog: op zoek naar de zon' wordt 'Op zoek naar de zon'. */
+const zonderLabel = (titel: string) => titel.replace(/^[^:]+:\s*/, '').replace(/^./, (l) => l.toUpperCase());
 ---
 
-<section id="de-inhoud" class="delen sectie" aria-labelledby="inhoud-kop">
+<section id={ui[taal].anker.inhoud} class="delen sectie" aria-labelledby="inhoud-kop">
   <div class="container">
     <header class="delen__kop">
-      <span class="bovenkop">De inhoud</span>
-      <h2 id="inhoud-kop">Een proloog, vijf delen en een epiloog</h2>
-      <p class="inleiding lees">
-        Een inkijk in het boek zoals het nu wordt geschreven. De indeling kan tijdens
-        het schrijven nog veranderen.
-      </p>
+      <span class="bovenkop">{t.label}</span>
+      <h2 id="inhoud-kop">{t.kop}</h2>
+      <p class="inleiding lees">{t.intro}</p>
     </header>
 
     <article class="deel deel--rand" aria-labelledby="proloog-kop">
-      <span class="deel__label">Proloog</span>
-      <h3 id="proloog-kop">{proloog.titel.replace('Proloog: ', '').replace(/^./, (l) => l.toUpperCase())}</h3>
+      <span class="deel__label">{t.proloog}</span>
+      <h3 id="proloog-kop">{zonderLabel(proloog.titel)}</h3>
       <p>{proloog.toelichting}</p>
       <details>
-        <summary>De {proloog.hoofdstukken.length} korte hoofdstukken van de proloog</summary>
+        <summary>{t.prolooghoofdstukken(proloog.hoofdstukken.length)}</summary>
         <ul class="hoofdstukken">
           {proloog.hoofdstukken.map((h) => <li>{h}</li>)}
         </ul>
@@ -31,11 +35,11 @@ const romeins = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
       {
         delen.map((deel, i) => (
           <li class="deel">
-            <span class="deel__label">Deel {romeins[i]}</span>
+            <span class="deel__label">{t.deel} {romeins[i]}</span>
             <h3>{deel.titel}</h3>
             <p>{deel.toelichting}</p>
             <details>
-              <summary>Hoofdstukken {deel.hoofdstukken[0].nr} tot en met {deel.hoofdstukken.at(-1)?.nr}</summary>
+              <summary>{t.hoofdstukken(deel.hoofdstukken[0].nr, deel.hoofdstukken.at(-1)?.nr ?? 0)}</summary>
               <ol class="hoofdstukken" start={deel.hoofdstukken[0].nr}>
                 {deel.hoofdstukken.map((h) => <li value={h.nr}><span class="nr">{h.nr}.</span> {h.titel}</li>)}
               </ol>
@@ -46,8 +50,8 @@ const romeins = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
     </ol>
 
     <article class="deel deel--epiloog" aria-labelledby="epiloog-kop">
-      <span class="deel__label">Epiloog</span>
-      <h3 id="epiloog-kop">{epiloog.titel.replace('Epiloog: ', '').replace(/^./, (l) => l.toUpperCase())}</h3>
+      <span class="deel__label">{t.epiloog}</span>
+      <h3 id="epiloog-kop">{zonderLabel(epiloog.titel)}</h3>
       <p>{epiloog.toelichting}</p>
     </article>
     </div>

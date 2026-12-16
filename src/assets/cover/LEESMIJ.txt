@@ -1,2 +1,4 @@
-Zet hier de echte boekcover (jpg, png of webp).
-De website gebruikt automatisch de eerste afbeelding in deze map.
+Zet hier de boekcover per taal:
+  nl/  de Nederlandse cover
+  en/  de Engelse cover
+De website gebruikt automatisch de eerste afbeelding in elke map.

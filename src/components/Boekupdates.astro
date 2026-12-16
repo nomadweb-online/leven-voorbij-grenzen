@@ -6,51 +6,50 @@
  *   rechtstreeks naar de inschrijfdienst gaat. De dienst toont zelf
  *   de bevestiging, pas nadat de inschrijving is verwerkt.
  */
-import { boekupdates, site } from '../config/site';
+import { boekupdates, edities, site } from '../config/site';
+import { paden, ui, type Taal } from '../i18n/talen';
 
+interface Props { taal: Taal }
+const { taal } = Astro.props;
+const t = ui[taal].updates;
+const editie = edities[taal];
 const mailLink =
   `mailto:${site.contactEmail}` +
-  `?subject=${encodeURIComponent(boekupdates.mailOnderwerp)}` +
-  `&body=${encodeURIComponent(boekupdates.mailTekst)}`;
+  `?subject=${encodeURIComponent(editie.mailOnderwerp)}` +
+  `&body=${encodeURIComponent(editie.mailTekst)}`;
 const heeftDienst = Boolean(boekupdates.formulierActie);
 ---
 
-<section id="boekupdates" class="updates sectie" aria-labelledby="updates-kop">
+<section id={ui[taal].anker.updates} class="updates sectie" aria-labelledby="updates-kop">
   <div class="container updates__binnen">
     <div class="updates__tekst">
-      <span class="bovenkop">Boekupdates</span>
-      <h2 id="updates-kop">Blijf op de hoogte van het boek</h2>
-      <p>
-        Het boek is nog in wording. Wil je weten wanneer het verschijnt, of als er
-        nieuws is over het schrijven? Dan laat ik het je graag weten. Je ontvangt
-        alleen berichten over dit boek.
-      </p>
+      <span class="bovenkop">{t.label}</span>
+      <h2 id="updates-kop">{t.kop}</h2>
+      <p>{t.tekst}</p>
     </div>
 
     <div class="updates__actie">
       {
         heeftDienst ? (
           <form class="formulier" method="post" action={boekupdates.formulierActie}>
-            <label for="update-naam">Je naam</label>
+            <label for="update-naam">{t.naam}</label>
             <input id="update-naam" name={boekupdates.veldNaam} type="text" autocomplete="name" required />
-            <label for="update-email">Je mailadres</label>
+            <label for="update-email">{t.email}</label>
             <input id="update-email" name={boekupdates.veldEmail} type="email" autocomplete="email" required />
             {Object.entries(boekupdates.verborgenVelden).map(([naam, waarde]) => (
               <input type="hidden" name={naam} value={waarde} />
             ))}
-            <button class="knop knop--licht" type="submit">Ontvang boekupdates</button>
+            <button class="knop knop--licht" type="submit">{t.aanmelden}</button>
             <p class="updates__klein">
-              Je ontvangt alleen berichten over dit boek en kunt je altijd afmelden. Lees meer in de{' '}
-              <a href="/privacy/">privacyinformatie</a>.
+              {t.uitlegFormulier}{' '}
+              <a href={paden.privacy[taal]}>{t.privacyLink}</a>.
             </p>
           </form>
         ) : (
           <div>
-            <a class="knop knop--licht" href={mailLink}>Vraag een bericht bij verschijnen</a>
+            <a class="knop knop--licht" href={mailLink}>{t.knop}</a>
             <p class="updates__klein">
-              Deze knop opent je eigen mailprogramma met een kort bericht aan Jan. Na het
-              versturen krijg je een bericht wanneer er nieuws over het boek is. Werkt de
-              knop niet, mail dan naar <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
+              {t.uitlegMail} <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
             </p>
           </div>
         )

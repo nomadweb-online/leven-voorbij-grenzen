@@ -1,6 +1,7 @@
 # Leven voorbij grenzen: de boekwebsite
 
-De website voor het boek in wording *Leven voorbij grenzen* van Jan van Kuijk.
+De website voor het boek in wording *Leven voorbij grenzen!* van Jan van Kuijk,
+in het Nederlands en in het Engels (*Living Beyond Borders!*).
 Gebouwd met [Astro](https://astro.build): een programma dat van losse onderdelen
 gewone, snelle HTML-pagina's maakt. Er draait geen database en geen
 WordPress-achtig beheerscherm; je past bestanden aan en publiceert opnieuw.
@@ -36,23 +37,31 @@ Andere opdrachten:
 ```
 src/
 ├── config/
-│   ├── site.ts          ← BOEKGEGEVENS, contact, boekupdates, vindbaarheid
-│   └── navigatie.ts     ← menu-items
+│   └── site.ts          ← BOEKGEGEVENS per taal (edities.nl, edities.en),
+│                           contact, boekupdates, vindbaarheid
+├── i18n/talen.ts        ← alle koppen, knoppen en menu's in beide talen,
+│                           plus de adressen van de pagina's per taal
 ├── content/
-│   ├── teksten/         ← de lopende teksten (Markdown)
+│   ├── nl/              ← de lopende Nederlandse teksten (Markdown)
 │   │   ├── herkenning.md
 │   │   ├── over-het-boek.md
 │   │   ├── auteur.md
 │   │   └── leesfragment.md
-│   ├── inhoud.ts        ← proloog, vijf delen, hoofdstukken, epiloog
-│   ├── fotos.ts         ← welke foto waar staat, met alt-tekst en bijschrift
-│   └── leesfragment.ts  ← onderschrift en het voorproefje op de homepage
+│   ├── en/              ← dezelfde teksten in het Engels
+│   ├── inhoud.ts        ← proloog, vijf delen, hoofdstukken, epiloog (nl en en)
+│   ├── fotos.ts         ← welke foto waar staat, met alt-tekst en bijschrift (nl en en)
+│   └── leesfragment.ts  ← verdeelt het fragment in alinea's, voorproefje op de homepage
 ├── assets/
 │   ├── fotos/           ← de foto's
-│   └── cover/           ← HIER KOMT DE ECHTE BOEKCOVER
+│   └── cover/
+│       ├── nl/          ← cover van Leven voorbij grenzen!
+│       └── en/          ← cover van Living Beyond Borders!
 ├── components/          ← herbruikbare onderdelen (kop, voet, cover, delen ...)
-├── layouts/Basis.astro  ← paginatitel, metagegevens, deelvoorbeeld
-├── pages/               ← elke pagina: index, leesfragment, privacy, 404
+│   └── paginas/         ← de pagina's zelf (Home, Leesfragment, Privacy),
+│                           één keer gebouwd en gebruikt voor beide talen
+├── layouts/Basis.astro  ← paginatitel, metagegevens, taalverwijzingen
+├── pages/               ← de adressen: index, leesfragment, privacy, 404
+│   └── en/              ← de Engelse adressen: /en/, /en/excerpt/, /en/privacy/
 └── styles/global.css    ← kleuren, letters en maten
 ```
 
@@ -61,12 +70,30 @@ src/
 ## 3. Aanpassen
 
 ### Teksten
-Open een bestand in `src/content/teksten/`. Een witregel begint een nieuwe
-alinea. `*schuin*` maakt tekst cursief. Koppen en knopteksten staan in
-`src/pages/index.astro`; zoek daar op de tekst die je wilt veranderen.
+Open een bestand in `src/content/nl/` (Nederlands) of `src/content/en/`
+(Engels). Een witregel begint een nieuwe alinea. `*schuin*` maakt tekst
+cursief. Koppen, knopteksten en menu's staan voor beide talen in
+`src/i18n/talen.ts`, onder `nl` en onder `en`; zoek daar op de tekst die je
+wilt veranderen.
+
+### De Engelse versie
+De Engelse website staat onder `/en/` en heeft dezelfde opbouw als de
+Nederlandse. Rechtsboven staat een taalknop die naar dezelfde pagina in de
+andere taal gaat. Iets veranderen in de opmaak doe je één keer, in
+`src/components/paginas/`; het geldt dan voor beide talen. Engelse teksten
+pas je aan in `src/content/en/`, `src/i18n/talen.ts` (deel `en`),
+`src/content/inhoud.ts` (`delenEn`) en bij `edities.en` in
+`src/config/site.ts`.
+
+Let op: het Engelse leesfragment is een vertaling van het Nederlandse
+manuscript, en dat staat er ook bij. Zodra er Engelse manuscripttekst is,
+vervang je de tekst in `src/content/en/leesfragment.md` en pas je de
+noot aan (`fragment.noot` in `talen.ts`). De Engelse hoofdstuktitels zijn
+werktitels.
 
 ### Boekgegevens, verkooplinks en bestelknop
-Alles staat in `src/config/site.ts` bij `boek`. Vul in wat bekend is:
+Alles staat in `src/config/site.ts` bij `edities`, apart voor de Nederlandse
+(`nl`) en de Engelse (`en`) uitgave. Vul in wat bekend is:
 `ondertitel`, `verschijningsdatum` (als `'2027-05-01'`), `uitgever`, `isbn`,
 `prijs`. Lege velden worden op de website en in de gestructureerde gegevens
 automatisch weggelaten.
@@ -80,15 +107,18 @@ verkooplinks: [{ naam: 'Bestel het boek', url: 'https://...' }],
 
 ### De echte boekcover
 Zet het coverbestand (JPG, PNG of WebP, liefst minstens 1000 pixels hoog) in
-`src/assets/cover/`, bijvoorbeeld als `cover.jpg`. Meer hoef je niet te doen:
-de website vervangt het typografische titelblok overal door de echte cover en
-behoudt de verhoudingen. Zet er maar één afbeelding in.
+`src/assets/cover/nl/` voor de Nederlandse en in `src/assets/cover/en/` voor
+de Engelse uitgave. Meer hoef je niet te doen: de website gebruikt de cover
+overal in die taal en behoudt de verhoudingen. Zet per map maar één
+afbeelding neer; vervang je een cover, verwijder dan de oude. Is een map
+leeg, dan toont de website een typografisch titelblok.
 
 ### Foto's
 1. Zet de nieuwe foto in `src/assets/fotos/` met een beschrijvende naam.
 2. Open `src/content/fotos.ts`, importeer hem bovenaan en zet hem op de
    gewenste plek (openingsfoto, auteursfoto of in de lijst `beelden`).
-3. Schrijf een `alt` (wat is er te zien?) en eventueel een `bijschrift`.
+3. Schrijf een `alt` (wat is er te zien?) en eventueel een `bijschrift`,
+   allebei in het Nederlands (`nl`) en het Engels (`en`).
 4. Valt een gezicht weg bij het bijsnijden? Pas `positie` aan, bijvoorbeeld
    `'50% 30%'` (horizontaal, verticaal) om meer van de bovenkant te tonen.
 5. Werk `FOTOS.md` bij met de bron.

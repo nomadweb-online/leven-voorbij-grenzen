@@ -2,9 +2,11 @@
  * De inhoudsopgave zoals die nu in het manuscript staat.
  * Titels en nummering komen uit de schrijfstructuur van het boek.
  * 'toelichting' is een korte samenvatting voor de website.
+ * De Engelse titels zijn werkvertalingen van de Nederlandse.
  */
+import type { Taal } from '../i18n/talen';
 
-export const proloog = {
+const proloogNl = {
   titel: 'Proloog: op zoek naar de zon',
   toelichting:
     'De proloog kijkt terug op de weg die begon met een idee in 2005 en eindigde in een leven waarin het werk mee kon naar andere landen. Het verhaal van ‘Nooit meer winter!’, kort en opnieuw verteld.',
@@ -25,7 +27,7 @@ export const proloog = {
   ],
 };
 
-export const delen = [
+const delenNl = [
   {
     titel: 'Het vertrouwde ter discussie stellen',
     toelichting:
@@ -87,8 +89,105 @@ export const delen = [
   },
 ];
 
-export const epiloog = {
+const epiloogNl = {
   titel: 'Epiloog: voorbij de zon',
   toelichting:
     'Een terugblik en een vooruitblik. Wat blijft er over wanneer de zon niet langer het doel is?',
 };
+
+// ---------------------------------------------------------------
+//  Engels (werkvertaling)
+// ---------------------------------------------------------------
+
+const proloogEn = {
+  titel: 'Prologue: in search of the sun',
+  toelichting:
+    'The prologue looks back on the road that began with an idea in 2005 and ended in a life where work could come along to other countries. The story of ‘Chasing the Sun!’, retold briefly.',
+  hoofdstukken: [
+    'Raised on it? No!',
+    'The first day of the rest of my life',
+    'The brochure that changed everything',
+    'Cycling into a new life',
+    'Two places I called home',
+    'The world as my office',
+    'The moment of realisation',
+    'The ultimate test',
+    'The final push',
+    'A traveller in no hurry is born',
+    'A world that suddenly stood still',
+    'Chasing the Sun!',
+    'There turned out to be more than the sun',
+  ],
+};
+
+const delenEn = [
+  {
+    titel: 'Questioning the familiar',
+    toelichting:
+      'About the life we are supposed to lead, and about the moment it no longer feels right by itself. What does certainty really mean, and what remains when you honestly ask whether this is all there is?',
+    hoofdstukken: [
+      { nr: 1, titel: 'The life we are supposed to lead' },
+      { nr: 2, titel: 'When the familiar no longer feels right' },
+      { nr: 3, titel: 'The illusion of certainty' },
+      { nr: 4, titel: 'Is this all there is?' },
+    ],
+  },
+  {
+    titel: 'Crossing the first border',
+    toelichting:
+      'Making a decision is one thing, acting on it is another. This part is about letting go, about the fear that everything will go wrong and about starting again in Spain.',
+    hoofdstukken: [
+      { nr: 5, titel: 'The decision to leave' },
+      { nr: 6, titel: 'Learning to let go' },
+      { nr: 7, titel: 'What if everything goes wrong?' },
+      { nr: 8, titel: 'Starting again in Spain' },
+    ],
+  },
+  {
+    titel: 'Discovering another way of living',
+    toelichting:
+      'Hungary became more than a travel destination. A home grew here, and here love with Szilvia began. About cultural differences that enrich and about work that is not tied to one place.',
+    hoofdstukken: [
+      { nr: 9, titel: 'How Hungary changed my life' },
+      { nr: 10, titel: 'Love across borders' },
+      { nr: 11, titel: 'A place to call home' },
+      { nr: 12, titel: 'The richness of cultural differences' },
+      { nr: 13, titel: 'Working without borders' },
+    ],
+  },
+  {
+    titel: 'The art of slower living',
+    toelichting:
+      'Staying longer, really living somewhere instead of visiting. Together at the table, the shopping, the laundry. About the calm that comes when you discover that enough can truly be enough.',
+    hoofdstukken: [
+      { nr: 14, titel: 'Why we no longer want to travel fast' },
+      { nr: 15, titel: 'Living somewhere instead of visiting' },
+      { nr: 16, titel: 'Together around the table' },
+      { nr: 17, titel: 'Enjoying everyday life' },
+      { nr: 18, titel: 'The freedom of having enough' },
+    ],
+  },
+  {
+    titel: 'Reshaping your life after fifty',
+    toelichting:
+      'Age as a beginning rather than an end date. About retirement, about the courage to sometimes disappoint others and about the insight that you do not have to leave in order to change.',
+    hoofdstukken: [
+      { nr: 19, titel: 'Age is not an end date' },
+      { nr: 20, titel: 'A different view of retirement' },
+      { nr: 21, titel: 'The courage to disappoint others' },
+      { nr: 22, titel: 'Shaping a life that suits you' },
+      { nr: 23, titel: 'You do not have to leave to change' },
+      { nr: 24, titel: 'Your life, your choices' },
+    ],
+  },
+];
+
+const epiloogEn = {
+  titel: 'Epilogue: beyond the sun',
+  toelichting: 'A look back and a look ahead. What remains when the sun is no longer the goal?',
+};
+
+export const inhoud = {
+  nl: { proloog: proloogNl, delen: delenNl, epiloog: epiloogNl },
+  en: { proloog: proloogEn, delen: delenEn, epiloog: epiloogEn },
+} satisfies Record<Taal, unknown>;

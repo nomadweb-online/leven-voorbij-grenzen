@@ -1,30 +1,48 @@
 ---
-import { boek } from '../config/site';
-import { navigatie } from '../config/navigatie';
+import { edities } from '../config/site';
+import { navigatie, paden, ui, type Pagina, type Taal } from '../i18n/talen';
+
+interface Props { taal: Taal; pagina: Pagina }
+const { taal, pagina } = Astro.props;
+const t = ui[taal];
+const andereTaal: Taal = taal === 'nl' ? 'en' : 'nl';
 const huidig = Astro.url.pathname;
+const items = navigatie(taal);
+const wissel = {
+  href: paden[pagina][andereTaal],
+  label: t.andereTaal.label,
+  titel: t.andereTaal.titel,
+  lang: andereTaal,
+};
 ---
 
 <header class="kop">
   <div class="container kop__binnen">
-    <a class="kop__naam" href="/">
-      {boek.titel}
-      <span class="visueel-verborgen">, naar de homepage</span>
+    <a class="kop__naam" href={paden.home[taal]}>
+      {edities[taal].titel}
+      <span class="visueel-verborgen">{t.naarHome}</span>
     </a>
 
-    <nav aria-label="Hoofdmenu" class="kop__breed">
+    <nav aria-label={t.hoofdmenu} class="kop__breed">
       <ul>
-        {navigatie.map((item) => <li><a href={item.href} aria-current={item.href === huidig ? 'page' : undefined}>{item.label}</a></li>)}
+        {items.map((item) => <li><a href={item.href} aria-current={item.href === huidig ? 'page' : undefined}>{item.label}</a></li>)}
+        <li class="kop__taal">
+          <a href={wissel.href} hreflang={wissel.lang} lang={wissel.lang} title={wissel.titel}>{wissel.label}</a>
+        </li>
       </ul>
     </nav>
 
     <details class="kop__mobiel">
       <summary>
-        <span class="kop__menulabel">Menu</span>
+        <span class="kop__menulabel">{t.menu}</span>
         <span class="kop__icoon" aria-hidden="true"></span>
       </summary>
-      <nav aria-label="Hoofdmenu">
+      <nav aria-label={t.hoofdmenu}>
         <ul>
-          {navigatie.map((item) => <li><a href={item.href} aria-current={item.href === huidig ? 'page' : undefined}>{item.label}</a></li>)}
+          {items.map((item) => <li><a href={item.href} aria-current={item.href === huidig ? 'page' : undefined}>{item.label}</a></li>)}
+          <li class="kop__taal">
+            <a href={wissel.href} hreflang={wissel.lang} lang={wissel.lang}>{wissel.titel}</a>
+          </li>
         </ul>
       </nav>
     </details>
@@ -81,6 +99,10 @@ const huidig = Astro.url.pathname;
   }
   .kop__breed a:hover { color: var(--blauw); text-decoration: underline; }
   .kop a[aria-current='page'] { color: var(--blauw); font-weight: 600; }
+  .kop__breed .kop__taal { margin-left: 0.5rem; padding-left: 0.5rem; border-left: 1px solid var(--lijn); }
+  .kop__breed .kop__taal a { color: var(--blauw); font-weight: 600; }
+  .kop__mobiel .kop__taal { margin-top: 0.25rem; padding-top: 0.25rem; border-top: 1px solid var(--lijn); }
+  .kop__mobiel .kop__taal a { color: var(--blauw); font-weight: 600; }
 
   .kop__mobiel { display: none; position: relative; }
   .kop__mobiel summary {
@@ -140,7 +162,7 @@ const huidig = Astro.url.pathname;
   }
   .kop__mobiel nav a:hover { background: var(--papier-donker); }
 
-  @media (max-width: 56rem) {
+  @media (max-width: 68rem) {
     .kop__breed { display: none; }
     .kop__mobiel { display: block; }
   }

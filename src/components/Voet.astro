@@ -1,5 +1,12 @@
 ---
-import { boek, site } from '../config/site';
+import { auteur, edities, site } from '../config/site';
+import { paden, ui, type Pagina, type Taal } from '../i18n/talen';
+
+interface Props { taal: Taal; pagina: Pagina }
+const { taal, pagina } = Astro.props;
+const t = ui[taal];
+const boek = edities[taal];
+const andereTaal: Taal = taal === 'nl' ? 'en' : 'nl';
 const jaar = new Date().getFullYear();
 ---
 
@@ -7,28 +14,29 @@ const jaar = new Date().getFullYear();
   <div class="container voet__binnen">
     <div>
       <p class="voet__titel">{boek.titel}</p>
-      <p class="voet__tekst">{boek.status} van {boek.auteur}</p>
+      <p class="voet__tekst">{t.voet.tekst(boek.status, auteur)}</p>
     </div>
 
-    <nav aria-label="Meer van Jan">
-      <h2 class="voet__kop">Meer lezen</h2>
+    <nav aria-label={t.voet.meerLabel}>
+      <h2 class="voet__kop">{t.voet.meer}</h2>
       <ul>
         {site.websites.map((w) => <li><a href={w.url}>{w.naam}</a></li>)}
         {site.sociaal.map((s) => <li><a href={s.url}>{s.naam}</a></li>)}
       </ul>
     </nav>
 
-    <nav aria-label="Informatie">
-      <h2 class="voet__kop">Informatie</h2>
+    <nav aria-label={t.voet.info}>
+      <h2 class="voet__kop">{t.voet.info}</h2>
       <ul>
-        <li><a href="/leesfragment/">Leesfragment</a></li>
-        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href={paden.fragment[taal]}>{t.voet.fragment}</a></li>
+        <li><a href={paden.privacy[taal]}>{t.voet.privacy}</a></li>
+        <li><a href={paden[pagina][andereTaal]} hreflang={andereTaal} lang={andereTaal}>{t.andereTaal.titel}</a></li>
         <li><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></li>
       </ul>
     </nav>
   </div>
   <div class="container">
-    <p class="voet__klein">© {jaar} {boek.auteur}. Foto's uit het eigen archief van Szilvia en Jan.</p>
+    <p class="voet__klein">© {jaar} {auteur}. {t.voet.fotos}</p>
   </div>
 </footer>
 

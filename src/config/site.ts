@@ -9,37 +9,67 @@
  * ============================================================
  */
 
-export const boek = {
-  titel: 'Leven voorbij grenzen!',
-  auteur: 'Jan van Kuijk',
-  taal: 'nl',
-  /** Zichtbare status op de website. */
-  status: 'Een boek in wording',
-  /** Introductietekst voor de website (geen ondertitel op de cover). */
-  introductie:
-    'Een persoonlijk verhaal over opnieuw kiezen, langzamer leven en ontdekken waar je je thuis voelt.',
+/**
+ * De boekgegevens per taaleditie. Elke editie heeft een eigen pagina:
+ *  nl = Nederlandse site (/), en = Engelse site (/en/).
+ * Lege velden ('') laat de website vanzelf weg.
+ */
+export const edities = {
+  nl: {
+    titel: 'Leven voorbij grenzen!',
+    /** Ondertitel zoals op de cover. */
+    ondertitel: 'Hoe je loskomt van vaste patronen en je eigen weg kiest',
+    /** Zichtbare status op de website. */
+    status: 'Een boek in wording',
+    /** Introductietekst voor de website (geen ondertitel op de cover). */
+    introductie:
+      'Een persoonlijk verhaal over opnieuw kiezen, langzamer leven en ontdekken waar je je thuis voelt.',
+    /** Het eerdere boek waarop dit boek voortbouwt. */
+    eerderBoek: 'Nooit meer winter!',
 
-  // ---- Publicatiegegevens: nog niet vastgesteld ----
-  /** Ondertitel zoals op de cover. */
-  ondertitel: 'Hoe je loskomt van vaste patronen en je eigen weg kiest',
-  /** Verschijningsdatum in de vorm '2027-05-01'. */
-  verschijningsdatum: '',
-  uitgever: '',
-  isbn: '',
-  /** Prijs als tekst, bijvoorbeeld '€ 22,50'. */
-  prijs: '',
-  /**
-   * Verkooplinks. Zodra hier een link staat, verschijnt automatisch
-   * een bestelknop. Voorbeeld:
-   * { naam: 'Bestel bij de uitgever', url: 'https://...' }
-   */
-  verkooplinks: [] as { naam: string; url: string }[],
+    // ---- Publicatiegegevens: nog niet vastgesteld ----
+    /** Verschijningsdatum in de vorm '2027-05-01'. */
+    verschijningsdatum: '',
+    uitgever: '',
+    isbn: '',
+    /** Prijs als tekst, bijvoorbeeld '€ 22,50'. */
+    prijs: '',
+    /**
+     * Verkooplinks. Zodra hier een link staat, verschijnt automatisch
+     * een bestelknop. Voorbeeld: { naam: 'Bestel het boek', url: 'https://...' }
+     */
+    verkooplinks: [] as { naam: string; url: string }[],
+
+    /** Onderwerp en tekst van het bericht achter de mailknop voor boekupdates. */
+    mailOnderwerp: 'Graag een bericht bij verschijnen van Leven voorbij grenzen!',
+    mailTekst:
+      'Hallo Jan,\n\nIk wil graag een bericht ontvangen wanneer er nieuws is over Leven voorbij grenzen!\n\nMijn naam:\n',
+  },
+  en: {
+    titel: 'Living Beyond Borders!',
+    ondertitel: 'How to Break Free from Fixed Patterns and Choose Your Own Path',
+    status: 'A book in progress',
+    introductie:
+      'A personal story about choosing again, living more slowly and discovering where you feel at home.',
+    eerderBoek: 'Chasing the Sun!',
+
+    verschijningsdatum: '',
+    uitgever: '',
+    isbn: '',
+    prijs: '',
+    verkooplinks: [] as { naam: string; url: string }[],
+
+    mailOnderwerp: 'Please let me know when Living Beyond Borders! is published',
+    mailTekst:
+      'Hello Jan,\n\nI would like to receive a message when there is news about Living Beyond Borders!\n\nMy name:\n',
+  },
 };
 
-export const eerderBoek = {
-  titel: 'Nooit meer winter!',
-  jaar: 2021,
-};
+/** De auteur, voor beide edities. */
+export const auteur = 'Jan van Kuijk';
+
+/** Jaar waarin het eerdere boek (Nooit meer winter!) in het Nederlands verscheen. */
+export const eerderBoekJaar = 2021;
 
 export const site = {
   /**
@@ -96,9 +126,5 @@ export const boekupdates = {
   veldEmail: 'email',
   /** Extra verborgen velden die de dienst eventueel vraagt. */
   verborgenVelden: {} as Record<string, string>,
-
-  /** Onderwerp en tekst van het bericht bij de mailknop. */
-  mailOnderwerp: 'Graag een bericht bij verschijnen van Leven voorbij grenzen!',
-  mailTekst:
-    'Hallo Jan,\n\nIk wil graag een bericht ontvangen wanneer er nieuws is over Leven voorbij grenzen!\n\nMijn naam:\n',
+  // Onderwerp en tekst van het mailbericht staan per taal bij 'edities'.
 };

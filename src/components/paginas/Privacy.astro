@@ -1,0 +1,148 @@
+---
+/**
+ * De privacypagina, voor beide talen.
+ * Gebruikt door src/pages/privacy.astro en src/pages/en/privacy.astro.
+ */
+import Basis from '../../layouts/Basis.astro';
+import { auteur, boekupdates, edities, site } from '../../config/site';
+import { paden, ui, type Taal } from '../../i18n/talen';
+
+interface Props { taal: Taal }
+const { taal } = Astro.props;
+const boek = edities[taal];
+const heeftDienst = Boolean(boekupdates.formulierActie);
+const dienst = boekupdates.dienst;
+const mail = site.contactEmail;
+---
+
+<Basis
+  taal={taal}
+  pagina="privacy"
+  titel={`Privacy | ${boek.titel}`}
+  beschrijving={taal === 'nl'
+    ? `Hoe de website van ${boek.titel} omgaat met je gegevens.`
+    : `How the website for ${boek.titel} handles your personal data.`}
+>
+  <article class="pagina">
+    <div class="container pagina__binnen">
+      <a class="terug" href={paden.home[taal]}><span aria-hidden="true">←</span> {ui[taal].terug}</a>
+
+      <h1>Privacy</h1>
+      {taal === 'nl' ? (
+        <>
+          <p class="inleiding">
+            Deze website hoort bij het boek {boek.titel} van {auteur}. Hieronder lees je
+            welke gegevens er worden gebruikt en waarvoor.
+          </p>
+
+          <h2>Bezoek aan de website</h2>
+          <p>
+            Deze website gebruikt geen cookies, geen bezoekersstatistieken en geen
+            advertenties. Lettertypen en foto's staan op de website zelf, zodat er bij het
+            bekijken geen gegevens naar andere partijen gaan.
+          </p>
+          <p>
+            De website wordt gehost bij Vercel. Zoals bij vrijwel elke website registreert de
+            server technische gegevens, zoals je internetadres en het tijdstip van je bezoek, om de
+            website veilig en bereikbaar te houden. Die gegevens gebruik ik niet om je te
+            volgen.
+          </p>
+
+          <h2>Boekupdates</h2>
+          {heeftDienst ? (
+            <p>
+              Als je je aanmeldt voor boekupdates, worden je naam en mailadres verwerkt door
+              {dienst ? ` ${dienst}` : ' de inschrijfdienst'}. Ik gebruik
+              ze alleen om je berichten over dit boek te sturen. Afmelden kan altijd via de link
+              onderaan elk bericht.
+            </p>
+          ) : (
+            <p>
+              Vraag je via de knop op deze website om een bericht bij verschijnen, dan stuur je
+              zelf een mail aan {mail}. Ik gebruik je naam en mailadres alleen om je
+              te laten weten wanneer er nieuws over dit boek is. Wil je geen berichten meer, stuur
+              dan een kort mailtje; dan verwijder ik je gegevens.
+            </p>
+          )}
+
+          <h2>Links naar andere websites</h2>
+          <p>
+            Deze website verwijst naar mijn eigen websites en sociale media. Daar gelden de
+            privacyafspraken van die websites.
+          </p>
+
+          <h2>Vragen</h2>
+          <p>
+            Heb je een vraag over je gegevens, of wil je weten welke gegevens ik van je heb?
+            Mail naar <a href={`mailto:${mail}`}>{mail}</a>.
+          </p>
+        </>
+      ) : (
+        <>
+          <p class="inleiding">
+            This website belongs to the book {boek.titel} by {auteur}. Below you can read
+            which personal data is used and what for.
+          </p>
+
+          <h2>Visiting the website</h2>
+          <p>
+            This website uses no cookies, no visitor statistics and no advertising. Fonts and
+            photos are stored on the website itself, so no data is passed to other parties
+            while you browse.
+          </p>
+          <p>
+            The website is hosted by Vercel. As with almost any website, the server records
+            technical data such as your internet address and the time of your visit, to keep
+            the website secure and available. I do not use that data to track you.
+          </p>
+
+          <h2>Book updates</h2>
+          {heeftDienst ? (
+            <p>
+              If you sign up for book updates, your name and email address are processed by
+              {dienst ? ` ${dienst}` : ' the sign up service'}. I only use them to send you
+              messages about this book. You can unsubscribe at any time through the link at the
+              bottom of every message.
+            </p>
+          ) : (
+            <p>
+              If you use the button on this website to ask for a message when the book is
+              published, you send an email to {mail} yourself. I only use your name and email
+              address to let you know when there is news about this book. If you no longer want
+              to hear from me, send a short email and I will delete your details.
+            </p>
+          )}
+
+          <h2>Links to other websites</h2>
+          <p>
+            This website links to my own websites and social media. The privacy terms of those
+            websites apply there.
+          </p>
+
+          <h2>Questions</h2>
+          <p>
+            Do you have a question about your data, or would you like to know what data I hold
+            about you? Email <a href={`mailto:${mail}`}>{mail}</a>.
+          </p>
+        </>
+      )}
+    </div>
+  </article>
+</Basis>
+
+<style>
+  .pagina { padding-block: clamp(2rem, 5vw, 4rem) var(--ruimte-sectie); }
+  .pagina__binnen { max-width: 44rem; }
+  .terug {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    font-weight: 600;
+    text-decoration: none;
+    margin-bottom: 2rem;
+  }
+  .terug:hover { text-decoration: underline; }
+  h1 { font-size: clamp(2.4rem, 6vw, 4rem); }
+  h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); margin-top: 2.75rem; }
+</style>

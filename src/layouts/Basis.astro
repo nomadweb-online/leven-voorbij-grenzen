@@ -7,18 +7,24 @@ import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import Kop from '../components/Kop.astro';
 import Voet from '../components/Voet.astro';
-import { boek, site } from '../config/site';
+import { auteur, edities, site } from '../config/site';
 import { openingsfoto } from '../content/fotos';
 import { magIndexeren } from '../lib/indexeren';
+import { ogLocale, paden, taalcode, talen, ui, type Pagina, type Taal } from '../i18n/talen';
 
 interface Props {
+  taal: Taal;
+  /** Welke pagina dit is, voor de taalwisselaar en hreflang. Leeg bij de foutpagina. */
+  pagina?: Pagina;
   titel: string;
   beschrijving: string;
   /** Extra gestructureerde gegevens (JSON-LD). */
   schema?: Record<string, unknown>;
 }
 
-const { titel, beschrijving, schema } = Astro.props;
+const { taal, pagina, titel, beschrijving, schema } = Astro.props;
+const boek = edities[taal];
+const absoluut = (pad: string) => (Astro.site ? new URL(pad, Astro.site).href : pad);
 
 const canonical = site.domein ? new URL(Astro.url.pathname, site.domein).href : undefined;
 const deelbeeld = await getImage({ src: openingsfoto.bron, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
@@ -27,19 +33,22 @@ const paginaUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
 ---
 
 <!doctype html>
-<html lang="nl">
+<html lang={taalcode[taal]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titel}</title>
     <meta name="description" content={beschrijving} />
-    <meta name="author" content={boek.auteur} />
+    <meta name="author" content={auteur} />
     <meta name="robots" content={magIndexeren ? 'index, follow' : 'noindex, nofollow'} />
     {canonical && <link rel="canonical" href={canonical} />}
     {site.domein && <link rel="sitemap" href="/sitemap-index.xml" />}
+    {pagina && talen.map((t) => <link rel="alternate" hreflang={taalcode[t]} href={absoluut(paden[pagina][t])} />)}
+    {pagina && <link rel="alternate" hreflang="x-default" href={absoluut(paden[pagina].nl)} />}
 
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:locale" content={ogLocale[taal]} />
+    {talen.filter((t) => t !== taal).map((t) => <meta property="og:locale:alternate" content={ogLocale[t]} />)}
     <meta property="og:site_name" content={boek.titel} />
     <meta property="og:title" content={titel} />
     <meta property="og:description" content={beschrijving} />
@@ -47,7 +56,7 @@ const paginaUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <meta property="og:image" content={deelbeeldUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={openingsfoto.alt} />
+    <meta property="og:image:alt" content={openingsfoto.alt[taal]} />
     <meta name="twitter:card" content="summary_large_image" />
 
     <meta name="theme-color" content="#F7F1E8" />
@@ -55,12 +64,12 @@ const paginaUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   </head>
   <body>
-    <a class="overslaan" href="#hoofdinhoud">Direct naar de inhoud</a>
-    <Kop />
+    <a class="overslaan" href="#hoofdinhoud">{ui[taal].overslaan}</a>
+    <Kop taal={taal} pagina={pagina ?? 'home'} />
     <main id="hoofdinhoud" tabindex="-1">
       <slot />
     </main>
-    <Voet />
+    <Voet taal={taal} pagina={pagina ?? 'home'} />
   </body>
 </html>
 

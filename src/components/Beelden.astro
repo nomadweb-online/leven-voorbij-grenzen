@@ -1,17 +1,18 @@
 ---
 import { Picture } from 'astro:assets';
 import { beelden } from '../content/fotos';
+import { ui, type Taal } from '../i18n/talen';
+interface Props { taal: Taal }
+const { taal } = Astro.props;
+const t = ui[taal].beelden;
 ---
 
 <section class="beelden sectie" aria-labelledby="beelden-kop">
   <div class="container">
     <header class="beelden__kop">
-      <span class="bovenkop">Een leven in beelden</span>
-      <h2 id="beelden-kop">Langer blijven, gewoon leven</h2>
-      <p class="inleiding lees">
-        Onderweg zijn, samen zijn, boodschappen doen en tijd nemen voor een kop
-        koffie. Een paar momenten uit het leven waarover dit boek gaat.
-      </p>
+      <span class="bovenkop">{t.label}</span>
+      <h2 id="beelden-kop">{t.kop}</h2>
+      <p class="inleiding lees">{t.intro}</p>
     </header>
 
     <ul class="beelden__raster">
@@ -21,13 +22,13 @@ import { beelden } from '../content/fotos';
             <figure>
               <Picture
                 src={b.bron}
-                alt={b.alt}
+                alt={b.alt[taal]}
                 formats={['avif', 'webp']}
                 widths={[400, 640, 900, 1200]}
                 sizes="(min-width: 60rem) 40vw, 100vw"
                 style={`object-position: ${b.positie}`}
               />
-              {b.bijschrift && <figcaption>{b.bijschrift}</figcaption>}
+              {b.bijschrift[taal] && <figcaption>{b.bijschrift[taal]}</figcaption>}
             </figure>
           </li>
         ))

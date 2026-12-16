@@ -1,9 +1,12 @@
 ---
 /**
  * Bestelknoppen verschijnen vanzelf zodra er verkooplinks zijn
- * ingevuld in src/config/site.ts (boek.verkooplinks).
+ * ingevuld in src/config/site.ts (edities.nl.verkooplinks of edities.en.verkooplinks).
  */
-import { boek } from '../config/site';
+import { edities } from '../config/site';
+import type { Taal } from '../i18n/talen';
+interface Props { taal: Taal }
+const boek = edities[Astro.props.taal];
 const links = boek.verkooplinks.filter((l) => l.url);
 ---
 
