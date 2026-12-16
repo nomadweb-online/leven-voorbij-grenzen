@@ -89,7 +89,7 @@ export const site = {
    *  - wordt een sitemap gemaakt.
    * Zolang het false is, werkt alles zoals nu via /en/.
    */
-  domeinenActief: false,
+  domeinenActief: true,
 
   /**
    * Mogen zoekmachines de website opnemen?
