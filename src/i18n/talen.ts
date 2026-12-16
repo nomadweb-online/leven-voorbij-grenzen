@@ -12,6 +12,9 @@ export type Taal = 'nl' | 'en';
 export const talen: Taal[] = ['nl', 'en'];
 
 /** De pagina's van de site, met hun adres per taal. */
+import { site } from '../config/site';
+import { domeinenGebruiken } from '../lib/domeinen';
+
 export const paden = {
   home: { nl: '/', en: '/en/' },
   fragment: { nl: '/leesfragment/', en: '/en/excerpt/' },
@@ -223,15 +226,40 @@ export const ui = {
   },
 };
 
+/**
+ * Het pad van een pagina op het eigen domein van die taal.
+ * Met eigen domeinen valt /en/ weg: /en/excerpt/ wordt /excerpt/.
+ */
+export function eigenPad(pad: string, taal: Taal) {
+  if (!domeinenGebruiken || taal !== 'en') return pad;
+  return pad.replace(/^\/en(?=\/|$)/, '') || '/';
+}
+
+/** Volledig adres van een pad in een taal, of het relatieve pad zonder eigen domeinen. */
+export function volledigAdres(pad: string, taal: Taal) {
+  const eigen = eigenPad(pad, taal);
+  return domeinenGebruiken ? new URL(eigen, site.domeinen[taal]).href : eigen;
+}
+
+/**
+ * De link naar een pagina in 'doelTaal', vanaf een pagina in 'vanTaal'.
+ * Binnen dezelfde taal een relatief pad, naar de andere taal het volledige
+ * adres op het andere domein (alleen met eigen domeinen).
+ */
+export function link(pagina: Pagina, doelTaal: Taal, vanTaal: Taal = doelTaal) {
+  const pad = paden[pagina][doelTaal];
+  return doelTaal === vanTaal ? eigenPad(pad, doelTaal) : volledigAdres(pad, doelTaal);
+}
+
 /** De menu-items voor een taal. */
 export function navigatie(taal: Taal) {
   const t = ui[taal];
-  const home = paden.home[taal];
+  const home = link('home', taal);
   return [
     { label: t.nav.boek, href: `${home}#${t.anker.boek}` },
     { label: t.nav.inhoud, href: `${home}#${t.anker.inhoud}` },
     { label: t.nav.auteur, href: `${home}#${t.anker.auteur}` },
-    { label: t.nav.fragment, href: paden.fragment[taal] },
+    { label: t.nav.fragment, href: link('fragment', taal) },
     { label: t.nav.updates, href: `${home}#${t.anker.updates}` },
   ];
 }

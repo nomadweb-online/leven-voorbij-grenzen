@@ -13,7 +13,8 @@ import Bestelknoppen from '../Bestelknoppen.astro';
 import { auteur, edities, eerderBoekJaar, site } from '../../config/site';
 import { openingsfoto, auteursfoto } from '../../content/fotos';
 import { voorproefje } from '../../content/leesfragment';
-import { datumLocale, paden, ui, type Taal } from '../../i18n/talen';
+import { datumLocale, link, paden, ui, volledigAdres, type Taal } from '../../i18n/talen';
+import { domeinenGebruiken } from '../../lib/domeinen';
 import * as HerkenningNl from '../../content/nl/herkenning.md';
 import * as HerkenningEn from '../../content/en/herkenning.md';
 import * as OverHetBoekNl from '../../content/nl/over-het-boek.md';
@@ -26,7 +27,7 @@ const { taal } = Astro.props;
 const t = ui[taal].home;
 const a = ui[taal].anker;
 const boek = edities[taal];
-const fragmentPad = paden.fragment[taal];
+const fragmentPad = link('fragment', taal);
 const Herkenning = (taal === 'nl' ? HerkenningNl : HerkenningEn).Content;
 const OverHetBoek = (taal === 'nl' ? OverHetBoekNl : OverHetBoekEn).Content;
 const Auteur = (taal === 'nl' ? AuteurNl : AuteurEn).Content;
@@ -59,7 +60,7 @@ const schema: Record<string, unknown> = {
   ...(boek.isbn && { isbn: boek.isbn }),
   ...(boek.verschijningsdatum && { datePublished: boek.verschijningsdatum }),
   ...(boek.uitgever && { publisher: { '@type': 'Organization', name: boek.uitgever } }),
-  ...(site.domein && { url: new URL(paden.home[taal], site.domein).href }),
+  ...(domeinenGebruiken && { url: volledigAdres(paden.home[taal], taal) }),
 };
 ---
 

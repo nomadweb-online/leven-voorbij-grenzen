@@ -167,9 +167,14 @@ In `src/config/site.ts` bij `site`:
 - `indexeerbaar: false` (nu): zoekmachines worden gevraagd de site niet op te
   nemen (`noindex` en een afsluitende `robots.txt`).
 - `indexeerbaar: true`: de site mag gevonden worden.
-- `domein: 'https://jouwdomein.nl'`: zodra je het definitieve domein invult,
-  krijgt elke pagina een canonical verwijzing en wordt er een sitemap gemaakt
-  (`/sitemap-index.xml`) die ook in `robots.txt` staat.
+- `domeinen`: de Nederlandse site staat op https://leven-voorbij-grenzen.nl,
+  de Engelse op https://living-beyond-borders.com (zonder `/en/` in het adres).
+  `vercel.json` zorgt dat het Engelse domein de Engelse pagina's toont, en dat
+  `/en/...` op het Nederlandse domein doorstuurt naar het Engelse domein.
+- `domeinenActief: true`: zet dit pas aan als beide domeinen in Vercel op
+  *Valid Configuration* staan. Dan gaat de taalwissel naar het andere domein,
+  krijgt elke pagina een canonical en hreflang naar het juiste domein, en wordt
+  er een sitemap gemaakt (`/sitemap-index.xml`) die ook in `robots.txt` staat.
 
 Voorbeeldversies op Vercel (previews) worden altijd afgeschermd, ook als
 `indexeerbaar` op `true` staat.

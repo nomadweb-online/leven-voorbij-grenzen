@@ -1,7 +1,7 @@
 ---
 import Basis from '../layouts/Basis.astro';
 import { edities } from '../config/site';
-import { paden } from '../i18n/talen';
+import { volledigAdres, paden } from '../i18n/talen';
 ---
 
 <Basis
@@ -13,9 +13,9 @@ import { paden } from '../i18n/talen';
     <div class="container lees">
       <h1>Deze pagina bestaat niet</h1>
       <p class="inleiding">Misschien is de link veranderd. Op de homepage vind je alles over het boek.</p>
-      <a class="knop" href={paden.home.nl}>Naar de homepage</a>
+      <a class="knop" href={volledigAdres(paden.home.nl, 'nl')}>Naar de homepage</a>
       <p class="engels" lang="en">
-        This page does not exist. <a href={paden.home.en}>Go to the English home page</a>.
+        This page does not exist. <a href={volledigAdres(paden.home.en, 'en')}>Go to the English home page</a>.
       </p>
     </div>
   </section>

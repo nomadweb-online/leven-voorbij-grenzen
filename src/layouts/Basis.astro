@@ -10,7 +10,8 @@ import Voet from '../components/Voet.astro';
 import { auteur, edities, site } from '../config/site';
 import { openingsfoto } from '../content/fotos';
 import { magIndexeren } from '../lib/indexeren';
-import { ogLocale, paden, taalcode, talen, ui, type Pagina, type Taal } from '../i18n/talen';
+import { ogLocale, paden, taalcode, talen, ui, volledigAdres, type Pagina, type Taal } from '../i18n/talen';
+import { domeinenGebruiken } from '../lib/domeinen';
 
 interface Props {
   taal: Taal;
@@ -24,12 +25,17 @@ interface Props {
 
 const { taal, pagina, titel, beschrijving, schema } = Astro.props;
 const boek = edities[taal];
-const absoluut = (pad: string) => (Astro.site ? new URL(pad, Astro.site).href : pad);
+// Met eigen domeinen: elke taal op haar eigen domein. Anders op het vercel.app-adres.
+const absoluut = (pad: string, t: Taal) =>
+  domeinenGebruiken ? volledigAdres(pad, t) : Astro.site ? new URL(pad, Astro.site).href : pad;
 
-const canonical = site.domein ? new URL(Astro.url.pathname, site.domein).href : undefined;
+// De foutpagina (zonder 'pagina') krijgt geen canonical: die bestaat op elk adres.
+const canonical = domeinenGebruiken && pagina ? volledigAdres(Astro.url.pathname, taal) : undefined;
 const deelbeeld = await getImage({ src: openingsfoto.bron, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
-const deelbeeldUrl = Astro.site ? new URL(deelbeeld.src, Astro.site).href : deelbeeld.src;
-const paginaUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const deelbeeldUrl = domeinenGebruiken
+  ? new URL(deelbeeld.src, site.domeinen[taal]).href
+  : Astro.site ? new URL(deelbeeld.src, Astro.site).href : deelbeeld.src;
+const paginaUrl = Astro.site ? absoluut(Astro.url.pathname, taal) : undefined;
 ---
 
 <!doctype html>
@@ -42,9 +48,9 @@ const paginaUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <meta name="author" content={auteur} />
     <meta name="robots" content={magIndexeren ? 'index, follow' : 'noindex, nofollow'} />
     {canonical && <link rel="canonical" href={canonical} />}
-    {site.domein && <link rel="sitemap" href="/sitemap-index.xml" />}
-    {pagina && talen.map((t) => <link rel="alternate" hreflang={taalcode[t]} href={absoluut(paden[pagina][t])} />)}
-    {pagina && <link rel="alternate" hreflang="x-default" href={absoluut(paden[pagina].nl)} />}
+    {domeinenGebruiken && <link rel="sitemap" href={new URL('/sitemap-index.xml', site.domeinen.nl).href} />}
+    {pagina && talen.map((t) => <link rel="alternate" hreflang={taalcode[t]} href={absoluut(paden[pagina][t], t)} />)}
+    {pagina && <link rel="alternate" hreflang="x-default" href={absoluut(paden[pagina].nl, 'nl')} />}
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={ogLocale[taal]} />

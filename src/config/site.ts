@@ -73,11 +73,23 @@ export const eerderBoekJaar = 2021;
 
 export const site = {
   /**
-   * Het definitieve domein, bijvoorbeeld 'https://levenvoorbijgrenzen.nl'.
-   * Zodra dit is ingevuld, krijgt elke pagina een canonical verwijzing
-   * en wordt een sitemap gemaakt.
+   * Eén domein per taal. De Nederlandse site staat op het eerste domein,
+   * de Engelse op het tweede (zonder /en/ in het adres).
    */
-  domein: '',
+  domeinen: {
+    nl: 'https://leven-voorbij-grenzen.nl',
+    en: 'https://living-beyond-borders.com',
+  },
+
+  /**
+   * Zet dit op true zodra beide domeinen in Vercel op 'Valid Configuration'
+   * staan (DNS is ingesteld). Dan:
+   *  - gaat de taalwissel naar het andere domein;
+   *  - krijgt elke pagina een canonical verwijzing en hreflang naar het juiste domein;
+   *  - wordt een sitemap gemaakt.
+   * Zolang het false is, werkt alles zoals nu via /en/.
+   */
+  domeinenActief: false,
 
   /**
    * Mogen zoekmachines de website opnemen?

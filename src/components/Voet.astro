@@ -1,6 +1,6 @@
 ---
 import { auteur, edities, site } from '../config/site';
-import { paden, ui, type Pagina, type Taal } from '../i18n/talen';
+import { link, ui, type Pagina, type Taal } from '../i18n/talen';
 
 interface Props { taal: Taal; pagina: Pagina }
 const { taal, pagina } = Astro.props;
@@ -28,9 +28,9 @@ const jaar = new Date().getFullYear();
     <nav aria-label={t.voet.info}>
       <h2 class="voet__kop">{t.voet.info}</h2>
       <ul>
-        <li><a href={paden.fragment[taal]}>{t.voet.fragment}</a></li>
-        <li><a href={paden.privacy[taal]}>{t.voet.privacy}</a></li>
-        <li><a href={paden[pagina][andereTaal]} hreflang={andereTaal} lang={andereTaal}>{t.andereTaal.titel}</a></li>
+        <li><a href={link('fragment', taal)}>{t.voet.fragment}</a></li>
+        <li><a href={link('privacy', taal)}>{t.voet.privacy}</a></li>
+        <li><a href={link(pagina, andereTaal, taal)} hreflang={andereTaal} lang={andereTaal}>{t.andereTaal.titel}</a></li>
         <li><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></li>
       </ul>
     </nav>

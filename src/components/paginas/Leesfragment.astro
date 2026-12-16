@@ -7,14 +7,14 @@ import Basis from '../../layouts/Basis.astro';
 import BoekCover from '../BoekCover.astro';
 import { auteur, edities } from '../../config/site';
 import { fragmentAlineas } from '../../content/leesfragment';
-import { paden, ui, type Taal } from '../../i18n/talen';
+import { link, ui, type Taal } from '../../i18n/talen';
 
 interface Props { taal: Taal }
 const { taal } = Astro.props;
 const boek = edities[taal];
 const t = ui[taal];
 const f = t.fragment;
-const home = paden.home[taal];
+const home = link('home', taal);
 ---
 
 <Basis

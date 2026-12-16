@@ -5,7 +5,7 @@
  */
 import Basis from '../../layouts/Basis.astro';
 import { auteur, boekupdates, edities, site } from '../../config/site';
-import { paden, ui, type Taal } from '../../i18n/talen';
+import { link, ui, type Taal } from '../../i18n/talen';
 
 interface Props { taal: Taal }
 const { taal } = Astro.props;
@@ -25,7 +25,7 @@ const mail = site.contactEmail;
 >
   <article class="pagina">
     <div class="container pagina__binnen">
-      <a class="terug" href={paden.home[taal]}><span aria-hidden="true">←</span> {ui[taal].terug}</a>
+      <a class="terug" href={link('home', taal)}><span aria-hidden="true">←</span> {ui[taal].terug}</a>
 
       <h1>Privacy</h1>
       {taal === 'nl' ? (

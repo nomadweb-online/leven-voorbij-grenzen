@@ -7,7 +7,7 @@
  *   de bevestiging, pas nadat de inschrijving is verwerkt.
  */
 import { boekupdates, edities, site } from '../config/site';
-import { paden, ui, type Taal } from '../i18n/talen';
+import { link, ui, type Taal } from '../i18n/talen';
 
 interface Props { taal: Taal }
 const { taal } = Astro.props;
@@ -42,7 +42,7 @@ const heeftDienst = Boolean(boekupdates.formulierActie);
             <button class="knop knop--licht" type="submit">{t.aanmelden}</button>
             <p class="updates__klein">
               {t.uitlegFormulier}{' '}
-              <a href={paden.privacy[taal]}>{t.privacyLink}</a>.
+              <a href={link('privacy', taal)}>{t.privacyLink}</a>.
             </p>
           </form>
         ) : (
