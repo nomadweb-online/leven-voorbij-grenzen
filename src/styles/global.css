@@ -14,10 +14,12 @@
   --papier-donker: #efe6d8;   /* iets donkerder vlak */
   --inkt: #252a28;            /* hoofdtekst: donker antraciet */
   --inkt-zacht: #4a504d;      /* secundaire tekst */
-  --groen: #234d44;           /* knoppen en accenten */
-  --groen-donker: #1a3a33;
-  --terracotta: #b4543c;      /* aanvullend accent */
-  --terracotta-tekst: #9e4532;/* terracotta voor kleine tekst (beter contrast) */
+  /* Blauw en geel komen uit de boekcover */
+  --blauw: #06367a;           /* knoppen, links en accenten */
+  --blauw-donker: #042a5f;    /* hover en footer */
+  --geel: #fdcc02;            /* accent: alleen decoratief of op blauw */
+  --label: #765400;           /* donker oker voor kleine labels (goed contrast) */
+  --lucht: #dcecf9;           /* zacht hemelsblauw vlak */
   --lijn: #d9cdbb;
 
   /* Letters */
@@ -71,16 +73,16 @@ h3 { font-size: clamp(1.4rem, 2.4vw, 1.75rem); font-variation-settings: 'opsz' 3
 
 p { margin: 0 0 1.25em; text-wrap: pretty; }
 
-a { color: var(--groen); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a { color: var(--blauw); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 
 :focus-visible {
-  outline: 3px solid var(--terracotta);
+  outline: 3px solid var(--blauw);
   outline-offset: 3px;
   border-radius: 2px;
 }
 
-::selection { background: #e3cfa9; }
+::selection { background: #fde68a; }
 
 /* ---------- Hulpklassen ---------- */
 
@@ -102,7 +104,7 @@ a:hover { text-decoration-thickness: 2px; }
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--terracotta-tekst);
+  color: var(--label);
   margin-bottom: 1rem;
 }
 
@@ -130,18 +132,18 @@ a:hover { text-decoration-thickness: 2px; }
   min-height: 3.25rem;
   padding: 0.8rem 1.6rem;
   border-radius: 999px;
-  border: 2px solid var(--groen);
-  background: var(--groen);
+  border: 2px solid var(--blauw);
+  background: var(--blauw);
   color: #fff;
   font: 600 1.0625rem/1.2 var(--letter-tekst);
   text-decoration: none;
   transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
-.knop:hover { background: var(--groen-donker); border-color: var(--groen-donker); }
-.knop--rand { background: transparent; color: var(--groen); }
-.knop--rand:hover { background: var(--groen); color: #fff; }
-.knop--licht { background: var(--papier); border-color: var(--papier); color: var(--groen); }
-.knop--licht:hover { background: #fff; border-color: #fff; color: var(--groen-donker); }
+.knop:hover { background: var(--blauw-donker); border-color: var(--blauw-donker); }
+.knop--rand { background: transparent; color: var(--blauw); }
+.knop--rand:hover { background: var(--blauw); color: #fff; }
+.knop--licht { background: var(--geel); border-color: var(--geel); color: var(--blauw-donker); }
+.knop--licht:hover { background: #fff; border-color: #fff; color: var(--blauw-donker); }
 
 .knoppen { display: flex; flex-wrap: wrap; gap: 0.875rem; }
 

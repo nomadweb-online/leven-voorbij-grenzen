@@ -101,8 +101,8 @@ moderne versies.
 
 ### Kleuren en letters
 Bovenaan `src/styles/global.css` staan alle kleuren als variabelen
-(`--papier`, `--inkt`, `--groen`, `--terracotta`). Pas je de cover later aan,
-stem de kleuren daar af. Controleer het contrast, bijvoorbeeld met
+(`--papier`, `--inkt`, `--blauw`, `--geel`, `--label`). Blauw en geel komen uit de cover. Verandert de cover,
+stem de kleuren daar opnieuw op af. Controleer het contrast, bijvoorbeeld met
 https://webaim.org/resources/contrastchecker/ (lopende tekst minstens 4,5 : 1).
 
 ---

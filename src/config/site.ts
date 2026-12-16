@@ -20,8 +20,8 @@ export const boek = {
     'Een persoonlijk verhaal over opnieuw kiezen, langzamer leven en ontdekken waar je je thuis voelt.',
 
   // ---- Publicatiegegevens: nog niet vastgesteld ----
-  /** Definitieve ondertitel, bijvoorbeeld 'Over ...'. */
-  ondertitel: '',
+  /** Ondertitel zoals op de cover. */
+  ondertitel: 'Hoe je loskomt van vaste patronen en je eigen weg kiest',
   /** Verschijningsdatum in de vorm '2027-05-01'. */
   verschijningsdatum: '',
   uitgever: '',

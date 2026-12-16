@@ -34,8 +34,8 @@ const jaar = new Date().getFullYear();
 
 <style>
   .voet {
-    background: var(--groen-donker);
-    color: #efe8dc;
+    background: var(--blauw-donker);
+    color: #eef2f8;
     padding-block: 4rem 2rem;
     font-size: 1rem;
   }
@@ -50,14 +50,14 @@ const jaar = new Date().getFullYear();
     line-height: 1.2;
     margin-bottom: 0.4rem;
   }
-  .voet__tekst { color: #d6cdbf; }
+  .voet__tekst { color: #d6dcea; }
   .voet__kop {
     font-family: var(--letter-tekst);
     font-size: 0.8125rem;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #d6cdbf;
+    color: #d6dcea;
     margin-bottom: 0.75rem;
   }
   ul { list-style: none; margin: 0; padding: 0; }
@@ -68,13 +68,13 @@ const jaar = new Date().getFullYear();
     padding-block: 0.35rem;
     overflow-wrap: anywhere;
   }
-  a:focus-visible { outline-color: #f0b4a3; }
+  a:focus-visible { outline-color: var(--geel); }
   .voet__klein {
     margin: 3rem 0 0;
     padding-top: 1.5rem;
     border-top: 1px solid rgb(255 255 255 / 0.16);
     font-size: 0.9375rem;
-    color: #d6cdbf;
+    color: #d6dcea;
   }
   @media (max-width: 48rem) {
     .voet__binnen { grid-template-columns: 1fr; gap: 2rem; }
