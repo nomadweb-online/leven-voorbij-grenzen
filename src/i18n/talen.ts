@@ -119,7 +119,7 @@ export const ui = {
       info: 'Informatie',
       fragment: 'Leesfragment',
       privacy: 'Privacy',
-      fotos: "Foto's uit het eigen archief van Szilvia en Jan.",
+      fotos: "Foto’s uit het eigen archief van Szilvia en Jan.",
     },
   },
 

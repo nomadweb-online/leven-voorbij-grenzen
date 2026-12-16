@@ -74,7 +74,7 @@ const schema: Record<string, unknown> = {
   <section class="opening" aria-labelledby="titel">
     <div class="container opening__raster">
       <div class="opening__tekst verschijn">
-        <p class="opening__status"><span aria-hidden="true"></span>{boek.status}</p>
+        <p class="opening__status">{boek.status}</p>
         <h1 id="titel">{boek.titel}</h1>
         <p class="opening__auteur">{auteur}</p>
         <p class="inleiding opening__intro">{boek.introductie}</p>
@@ -218,7 +218,6 @@ const schema: Record<string, unknown> = {
   .opening__status {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
     margin: 0 0 1.75rem;
     padding: 0.35rem 0.9rem;
     border: 1px solid var(--lijn);
@@ -226,18 +225,10 @@ const schema: Record<string, unknown> = {
     font-size: 0.9375rem;
     color: var(--inkt-zacht);
   }
-  .opening__status span {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--geel);
-  }
-  .opening h1 { margin-bottom: 0.75rem; }
+  .opening h1 { margin-bottom: 0.75rem; text-wrap: balance; }
   .opening__auteur {
-    font-size: 1.0625rem;
+    font-size: 1.25rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
     color: var(--blauw);
     margin-bottom: 1.75rem;
   }
@@ -347,7 +338,7 @@ const schema: Record<string, unknown> = {
     .opening__raster,
     .herkenning__raster,
     .boek__raster,
-    .auteur__raster { grid-template-columns: 1fr; }
+    .auteur__raster { grid-template-columns: minmax(0, 1fr); }
     .opening__beeld { padding-bottom: 2.5rem; margin-left: 1.5rem; }
     .opening__cover { left: -1.5rem; width: 42%; }
     .opening__beeld :global(.opening__foto) { aspect-ratio: 4 / 3.6; }

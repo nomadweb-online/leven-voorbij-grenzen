@@ -19,8 +19,7 @@ const zonderLabel = (titel: string) => titel.replace(/^[^:]+:\s*/, '').replace(/
     </header>
 
     <article class="deel deel--rand" aria-labelledby="proloog-kop">
-      <span class="deel__label">{t.proloog}</span>
-      <h3 id="proloog-kop">{zonderLabel(proloog.titel)}</h3>
+      <h3 id="proloog-kop"><span class="deel__label">{t.proloog}</span> {zonderLabel(proloog.titel)}</h3>
       <p>{proloog.toelichting}</p>
       <details>
         <summary>{t.prolooghoofdstukken(proloog.hoofdstukken.length)}</summary>
@@ -35,8 +34,7 @@ const zonderLabel = (titel: string) => titel.replace(/^[^:]+:\s*/, '').replace(/
       {
         delen.map((deel, i) => (
           <li class="deel">
-            <span class="deel__label">{t.deel} {romeins[i]}</span>
-            <h3>{deel.titel}</h3>
+            <h3><span class="deel__label">{t.deel} {romeins[i]}</span> {deel.titel}</h3>
             <p>{deel.toelichting}</p>
             <details>
               <summary>{t.hoofdstukken(deel.hoofdstukken[0].nr, deel.hoofdstukken.at(-1)?.nr ?? 0)}</summary>
@@ -50,8 +48,7 @@ const zonderLabel = (titel: string) => titel.replace(/^[^:]+:\s*/, '').replace(/
     </ol>
 
     <article class="deel deel--epiloog" aria-labelledby="epiloog-kop">
-      <span class="deel__label">{t.epiloog}</span>
-      <h3 id="epiloog-kop">{zonderLabel(epiloog.titel)}</h3>
+      <h3 id="epiloog-kop"><span class="deel__label">{t.epiloog}</span> {zonderLabel(epiloog.titel)}</h3>
       <p>{epiloog.toelichting}</p>
     </article>
     </div>
@@ -81,26 +78,27 @@ const zonderLabel = (titel: string) => titel.replace(/^[^:]+:\s*/, '').replace(/
   }
   .deel p { color: var(--inkt-zacht); flex-grow: 1; }
   .deel--rand {
-    border-top: 0;
-    border-left: 3px solid var(--geel);
+    border-top: 3px solid var(--geel);
     background: transparent;
-    padding-block: 1rem;
+    padding-inline: 0;
+    padding-block: 1.25rem 1rem;
     max-width: 48rem;
   }
   .deel--rand p { flex-grow: 0; }
   .deel--epiloog {
-    border-top: 0;
     background: transparent;
     border: 1px solid var(--lijn);
-    border-left: 3px solid var(--geel);
+    border-top: 3px solid var(--geel);
     justify-content: center;
   }
   .deel--epiloog p { flex-grow: 0; margin-bottom: 0; }
   .deel__label {
-    font-size: 0.875rem;
+    display: block;
+    font-family: var(--letter-tekst);
+    font-size: 1rem;
     font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-variation-settings: normal;
+    line-height: 1.4;
     color: var(--label);
     margin-bottom: 0.5rem;
   }

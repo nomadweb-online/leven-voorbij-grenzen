@@ -43,14 +43,14 @@ const jaar = new Date().getFullYear();
 <style>
   .voet {
     background: var(--blauw-donker);
-    color: #eef2f8;
+    color: var(--op-blauw);
     padding-block: 4rem 2rem;
     font-size: 1rem;
   }
   .voet__binnen {
     display: grid;
     gap: 2.5rem;
-    grid-template-columns: 1.4fr 1fr 1fr;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
   }
   .voet__titel {
     font-family: var(--letter-kop);
@@ -58,20 +58,18 @@ const jaar = new Date().getFullYear();
     line-height: 1.2;
     margin-bottom: 0.4rem;
   }
-  .voet__tekst { color: #d6dcea; }
+  .voet__tekst { color: var(--op-blauw-zacht); }
   .voet__kop {
     font-family: var(--letter-tekst);
-    font-size: 0.8125rem;
+    font-size: 1rem;
     font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #d6dcea;
+    color: var(--op-blauw-zacht);
     margin-bottom: 0.75rem;
   }
   ul { list-style: none; margin: 0; padding: 0; }
   li { margin-bottom: 0.25rem; }
   a {
-    color: #fff;
+    color: var(--wit);
     display: inline-block;
     padding-block: 0.35rem;
     overflow-wrap: anywhere;
@@ -80,11 +78,11 @@ const jaar = new Date().getFullYear();
   .voet__klein {
     margin: 3rem 0 0;
     padding-top: 1.5rem;
-    border-top: 1px solid rgb(255 255 255 / 0.16);
+    border-top: 1px solid var(--wit-lijn);
     font-size: 0.9375rem;
-    color: #d6dcea;
+    color: var(--op-blauw-zacht);
   }
   @media (max-width: 48rem) {
-    .voet__binnen { grid-template-columns: 1fr; gap: 2rem; }
+    .voet__binnen { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   }
 </style>

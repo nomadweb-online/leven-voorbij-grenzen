@@ -65,20 +65,20 @@ const heeftDienst = Boolean(boekupdates.formulierActie);
   }
   .updates__binnen {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     gap: clamp(2rem, 6vw, 5rem);
     align-items: end;
   }
   .updates .bovenkop { color: var(--geel); }
   .updates p { max-width: 34rem; }
-  .updates a:not(.knop) { color: #fff; }
+  .updates a:not(.knop) { color: var(--wit); }
   .updates a:focus-visible,
   .updates button:focus-visible,
   .updates input:focus-visible { outline-color: var(--geel); }
   .updates__klein {
     margin: 1.25rem 0 0;
     font-size: 1rem;
-    color: #dbe6f5;
+    color: var(--op-blauw-zacht);
   }
   .formulier { display: grid; gap: 0.5rem; }
   .formulier label { font-weight: 600; }
@@ -86,14 +86,14 @@ const heeftDienst = Boolean(boekupdates.formulierActie);
     min-height: 3.25rem;
     padding: 0.75rem 1rem;
     margin-bottom: 0.75rem;
-    border: 1px solid rgb(255 255 255 / 0.55);
+    border: 1px solid var(--wit-rand);
     border-radius: var(--radius);
-    background: rgb(255 255 255 / 0.08);
-    color: #fff;
+    background: var(--wit-vlak);
+    color: var(--wit);
     font: inherit;
   }
   .formulier button { justify-self: start; cursor: pointer; }
   @media (max-width: 48rem) {
-    .updates__binnen { grid-template-columns: 1fr; }
+    .updates__binnen { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
