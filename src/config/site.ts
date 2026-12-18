@@ -97,7 +97,7 @@ export const site = {
    *  true  = gepubliceerde versie: wel indexeren
    * Op Vercel worden voorbeeldversies (previews) altijd afgeschermd.
    */
-  indexeerbaar: false,
+  indexeerbaar: true,
 
   /** Gepubliceerd contactadres (staat op travel-food-creativeliving.com). */
   contactEmail: 'info@travel-food-creativeliving.com',
