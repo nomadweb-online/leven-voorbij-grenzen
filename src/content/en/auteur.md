@@ -1,4 +1,4 @@
-I’m Jan van Kuijk. Born and raised in Breda. In 2005 I had the idea of loosening the tie between where I work and where I live. A year later I cycled through Hungary while my online work simply carried on.
+I’m Jan van Kuijk. Born and raised in Breda, the Netherlands. In 2005 I had the idea of loosening the tie between where I work and where I live. A year later I cycled through Hungary while my online work simply carried on.
 
 In 2019 I set off on a longer journey, with my work in my luggage. I wrote about that road in *Nooit meer winter!*, published in Dutch in 2021 and known in English as *Chasing the Sun!*.
 
