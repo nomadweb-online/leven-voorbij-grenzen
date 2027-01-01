@@ -54,10 +54,11 @@ project. De Vercel-login staat daar uit; `middleware.ts` vraagt het wachtwoord.
 - **Wachtwoord**: `middleware.ts`. Gebruikersnaam `preview` (of `PREVIEW_USER`);
   wachtwoord in `PREVIEW_PASSWORD` van het previewproject. De eigenaar voert
   het zelf in. Zonder deze variabele geeft de preview een 503.
-- **Niet indexeren**: `noindex` in de pagina's en een afsluitende `robots.txt`
-  zodra `VERCEL_ENV` niet `production` is (`src/lib/indexeren.ts`), plus een
-  `X-Robots-Tag` uit de middleware. Het previewproject moet `redesign` daarom
-  als Preview bouwen, niet als Production.
+- **Niet indexeren**: `src/lib/omgeving.ts` behandelt de branch `redesign` altijd
+  als voorbeeldversie, met `noindex` in de pagina's en een afsluitende
+  `robots.txt`. De middleware voegt een `X-Robots-Tag` toe.
+- **Let op**: gebruik niet `leven-voorbij-grenzen-preview.vercel.app`. Dat adres
+  toont de allereerste deployment en wordt niet vanzelf bijgewerkt.
 - **Mail**: de knop bij Boekupdates opent alleen het mailprogramma van de
   bezoeker. Komt er een formulier (`formulierActie`), zorg dan dat de preview
   naar een testlijst stuurt, nooit naar de echte lijst.
