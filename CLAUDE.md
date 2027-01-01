@@ -49,8 +49,8 @@ Het bouwt alleen `redesign` (Ignored Build Step) en staat los van het live
 project. De Vercel-login staat daar uit; `middleware.ts` vraagt het wachtwoord.
 
 - **Adres**: https://preview.leven-voorbij-grenzen.nl/, gekoppeld aan de branch
-  `redesign`. Werkt pas als het DNS-record (CNAME `preview`) bij de
-  DNS-beheerder staat. Elke push naar `redesign` werkt de preview bij.
+  `redesign` via het CNAME-record `preview` bij de DNS-beheerder. Elke push
+  naar `redesign` werkt de preview bij.
 - **Wachtwoord**: `middleware.ts`. Gebruikersnaam `preview` (of `PREVIEW_USER`);
   wachtwoord in `PREVIEW_PASSWORD` van het previewproject. De eigenaar voert
   het zelf in. Zonder deze variabele geeft de preview een 503.
