@@ -44,12 +44,13 @@ Begin niet met een nieuw ontwerp voordat de eigenaar de richting heeft gegeven.
 
 ## Klantpreview
 
-Stand op 1 januari 2027: voorbereid, nog niet online. Het aparte Vercel-project
-en het DNS-record wachten op akkoord. Werk dit deel bij zodra dat verandert.
+Vercel-project `leven-voorbij-grenzen-preview`, gekoppeld aan deze repository.
+Het bouwt alleen `redesign` (Ignored Build Step) en staat los van het live
+project. De Vercel-login staat daar uit; `middleware.ts` vraagt het wachtwoord.
 
-Opzet: een apart Vercel-project, gekoppeld aan deze repository, dat alleen
-`redesign` bouwt. Gewenst adres: https://preview.leven-voorbij-grenzen.nl/.
-
+- **Adres**: https://preview.leven-voorbij-grenzen.nl/, gekoppeld aan de branch
+  `redesign`. Werkt pas als het DNS-record (CNAME `preview`) bij de
+  DNS-beheerder staat. Elke push naar `redesign` werkt de preview bij.
 - **Wachtwoord**: `middleware.ts`. Gebruikersnaam `preview` (of `PREVIEW_USER`);
   wachtwoord in `PREVIEW_PASSWORD` van het previewproject. De eigenaar voert
   het zelf in. Zonder deze variabele geeft de preview een 503.
